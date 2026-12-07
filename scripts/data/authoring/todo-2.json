@@ -1,0 +1,134 @@
+[
+ {
+  "slug": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "pattern": "Two Pointers",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "title": "Two Sum II - Input Array Is Sorted",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "3sum",
+  "title": "3Sum",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "remove-duplicates-from-sorted-array",
+  "title": "Remove Duplicates from Sorted Array",
+  "pattern": "Two Pointers",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "3sum-closest",
+  "title": "3Sum Closest",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "4sum",
+  "title": "4Sum",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "remove-element",
+  "title": "Remove Element",
+  "pattern": "Two Pointers",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "merge-sorted-array",
+  "title": "Merge Sorted Array",
+  "pattern": "Two Pointers",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "squares-of-a-sorted-array",
+  "title": "Squares of a Sorted Array",
+  "pattern": "Two Pointers",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "backspace-string-compare",
+  "title": "Backspace String Compare",
+  "pattern": "Two Pointers",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "partition-labels",
+  "title": "Partition Labels",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-substring-without-repeating-characters",
+  "title": "Longest Substring Without Repeating Characters",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "pattern": "Sliding Window",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "permutation-in-string",
+  "title": "Permutation in String",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "minimum-size-subarray-sum",
+  "title": "Minimum Size Subarray Sum",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "max-consecutive-ones-iii",
+  "title": "Max Consecutive Ones III",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "fruit-into-baskets",
+  "title": "Fruit Into Baskets",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "find-all-anagrams-in-a-string",
+  "title": "Find All Anagrams in a String",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "maximum-average-subarray-i",
+  "title": "Maximum Average Subarray I",
+  "pattern": "Sliding Window",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "subarrays-with-k-different-integers",
+  "title": "Subarrays with K Different Integers",
+  "pattern": "Sliding Window",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "substring-with-concatenation-of-all-words",
+  "title": "Substring with Concatenation of All Words",
+  "pattern": "Sliding Window",
+  "difficulty": "HARD"
+ }
+]

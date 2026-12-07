@@ -1,0 +1,104 @@
+[
+ {
+  "slug": "clone-graph",
+  "title": "Clone Graph",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "max-area-of-island",
+  "title": "Max Area of Island",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "pacific-atlantic-water-flow",
+  "title": "Pacific Atlantic Water Flow",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "surrounded-regions",
+  "title": "Surrounded Regions",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "rotting-oranges",
+  "title": "Rotting Oranges",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "course-schedule",
+  "title": "Course Schedule",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "course-schedule-ii",
+  "title": "Course Schedule II",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "redundant-connection",
+  "title": "Redundant Connection",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "word-ladder",
+  "title": "Word Ladder",
+  "pattern": "Graphs",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "network-delay-time",
+  "title": "Network Delay Time",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "cheapest-flights-within-k-stops",
+  "title": "Cheapest Flights Within K Stops",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "is-graph-bipartite",
+  "title": "Is Graph Bipartite?",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "find-the-town-judge",
+  "title": "Find the Town Judge",
+  "pattern": "Graphs",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "number-of-provinces",
+  "title": "Number of Provinces",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "flood-fill",
+  "title": "Flood Fill",
+  "pattern": "Graphs",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "accounts-merge",
+  "title": "Accounts Merge",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "min-cost-to-connect-all-points",
+  "title": "Min Cost to Connect All Points",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ }
+]

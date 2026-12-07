@@ -1,0 +1,2306 @@
+[
+ {
+  "slug": "01-knapsack",
+  "title": "0/1 Knapsack",
+  "difficulty": "HARD",
+  "pattern": "Dynamic Programming",
+  "description": "Given item weights, item values, and a knapsack capacity W, print the maximum total value achievable without exceeding capacity W. Each item may be used at most once.",
+  "constraints": "1 <= number of items <= 100, 1 <= W <= 1000",
+  "inputFormat": "Line 1: space-separated item weights. Line 2: space-separated item values (same count). Line 3: integer W.",
+  "outputFormat": "A single integer: the maximum achievable value.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// classic 2D DP: dp[i][w] = max value using the first i items with capacity w\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 3 4 5\n1 4 5 7\n7",
+    "expectedOutput": "9",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3\n10 15 40\n6",
+    "expectedOutput": "65",
+    "isHidden": false
+   },
+   {
+    "input": "2\n3\n1",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "anagram-check",
+  "title": "Anagram Check",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given two strings, print \"true\" if they are anagrams of each other, else \"false\".",
+  "constraints": "1 <= length <= 1000, lowercase letters only",
+  "inputFormat": "Line 1: first string. Line 2: second string.",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] and input[1] are your two strings\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "listen\nsilent",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "hello\nworld",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "abc\ncba",
+    "expectedOutput": "true",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an array of daily stock prices, print the maximum profit from buying on one day and selling on a later day. If no profit is possible, print 0.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers (the prices).",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// track the minimum price seen so far, and the best (price - minSoFar) as you scan left to right\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "7 1 5 3 6 4",
+    "expectedOutput": "5",
+    "isHidden": false
+   },
+   {
+    "input": "7 6 4 3 1",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "2 4 1",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "bfs-traversal-order",
+  "title": "BFS Traversal Order",
+  "difficulty": "EASY",
+  "pattern": "Graphs",
+  "description": "An undirected graph with n nodes (0-indexed) and e edges is given. Starting from node 0, print the BFS traversal order, space-separated. When a node has multiple unvisited neighbors, visit them in ascending order of node number. Nodes unreachable from 0 are not printed.",
+  "constraints": "1 <= n <= 1000, 0 <= e <= 10^4",
+  "inputFormat": "Line 1: 'n e'. Next e lines: 'u v' (an edge).",
+  "outputFormat": "One line: the BFS order starting at node 0, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// build an adjacency list, sort each node's neighbors ascending, then run a standard BFS from 0\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5 4\n0 1\n0 2\n1 3\n2 4",
+    "expectedOutput": "0 1 2 3 4",
+    "isHidden": false
+   },
+   {
+    "input": "3 2\n0 1\n1 2",
+    "expectedOutput": "0 1 2",
+    "isHidden": false
+   },
+   {
+    "input": "4 2\n0 2\n0 3",
+    "expectedOutput": "0 2 3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "difficulty": "MEDIUM",
+  "pattern": "Binary Search",
+  "description": "Given a sorted array and a target, print the index of the target, or -1 if not present.",
+  "constraints": "1 <= n <= 10^5, array is sorted ascending",
+  "inputFormat": "Line 1: space-separated sorted integers. Line 2: target integer.",
+  "outputFormat": "A single integer: the index (0-based) or -1.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is the array, input[1] is the target\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 3 5 7 9\n7",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "2 4 6 8\n5",
+    "expectedOutput": "-1",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4 5\n1",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "binary-tree-level-sums",
+  "title": "Binary Tree Level Order Sums",
+  "difficulty": "MEDIUM",
+  "pattern": "Trees",
+  "description": "A binary tree with n nodes is given as an array in level order (0-indexed: for node i, its children are at 2i+1 and 2i+2, within bounds). Print the sum of node values at each level, one sum per line, top level first.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the level-order array).",
+  "outputFormat": "One line per level: the sum of that level's values.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// level sizes double each level: 1, 2, 4, 8, ... — sum each slice of the array in turn\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5 6 7",
+    "expectedOutput": "1\n5\n22",
+    "isHidden": false
+   },
+   {
+    "input": "5",
+    "expectedOutput": "5",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "1\n5\n9",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "bst-height-sequential-insertions",
+  "title": "BST Height After Sequential Insertions",
+  "difficulty": "MEDIUM",
+  "pattern": "Trees",
+  "description": "Given a sequence of distinct integers, insert them one at a time (in the given order) into an initially empty binary search tree. Print the height of the resulting tree — the number of edges on the longest root-to-leaf path.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated distinct integers (the insertion order).",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// insert each value the standard BST way (go left if smaller, right if larger), then measure height\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5 3 8 1 4 7 9",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "10",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "ceiling-in-bst",
+  "title": "Ceiling in a BST",
+  "difficulty": "MEDIUM",
+  "pattern": "Trees",
+  "description": "Given a sequence of distinct integers inserted (in order) into an initially empty binary search tree, and a target x, print the smallest value present in the tree that is greater than or equal to x. If no such value exists, print -1.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "Line 1: space-separated distinct integers (the insertion order). Line 2: integer x.",
+  "outputFormat": "A single integer (or -1).",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// walk from the root: if the current value is >= x, it's a candidate ceiling — remember it and go left; otherwise go right\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "8 4 12 2 6 10 14\n5",
+    "expectedOutput": "6",
+    "isHidden": false
+   },
+   {
+    "input": "8 4 12 2 6 10 14\n8",
+    "expectedOutput": "8",
+    "isHidden": false
+   },
+   {
+    "input": "8 4 12\n13",
+    "expectedOutput": "-1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "EASY",
+  "pattern": "Dynamic Programming",
+  "description": "You are climbing a staircase with n steps. Each time you can climb 1 or 2 steps. Print the number of distinct ways to reach the top.",
+  "constraints": "1 <= n <= 45",
+  "inputFormat": "One line: integer n.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// this is Fibonacci: ways(n) = ways(n-1) + ways(n-2), with ways(1)=1, ways(2)=2\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "3",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "5",
+    "expectedOutput": "8",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "coin-change-minimum-coins",
+  "title": "Coin Change (Minimum Coins)",
+  "difficulty": "MEDIUM",
+  "pattern": "Dynamic Programming",
+  "description": "Given a set of coin denominations and a target amount, print the minimum number of coins needed to make that amount. If it is not possible, print -1.",
+  "constraints": "1 <= amount <= 10^4, 1 <= number of denominations <= 20",
+  "inputFormat": "Line 1: space-separated coin denominations. Line 2: integer target amount.",
+  "outputFormat": "A single integer (or -1).",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// bottom-up DP: dp[a] = min over coins c<=a of dp[a-c]+1, dp[0]=0\n",
+  "solutionExplanation": null,
+  "testCases": []
+ },
+ {
+  "slug": "connect-ropes-minimum-cost",
+  "title": "Connect Ropes with Minimum Cost",
+  "difficulty": "MEDIUM",
+  "pattern": "Heaps",
+  "description": "You have ropes of given lengths. Connecting two ropes costs the sum of their lengths, and produces one rope of that combined length. Print the minimum total cost to connect all ropes into one.",
+  "constraints": "1 <= number of ropes <= 10^5",
+  "inputFormat": "One line: space-separated integers (the rope lengths).",
+  "outputFormat": "A single integer: the minimum total cost.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// greedy with a min-heap: repeatedly combine the two shortest ropes, adding the combined length back in\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4 3 2 6",
+    "expectedOutput": "29",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3",
+    "expectedOutput": "9",
+    "isHidden": false
+   },
+   {
+    "input": "1 1 1 1",
+    "expectedOutput": "8",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "connected-components",
+  "title": "Number of Connected Components",
+  "difficulty": "MEDIUM",
+  "pattern": "Graphs",
+  "description": "An undirected graph with n nodes (0-indexed) and e edges is given. Print the number of connected components.",
+  "constraints": "1 <= n <= 1000, 0 <= e <= 10^4",
+  "inputFormat": "Line 1: 'n e'. Next e lines: 'u v' (an edge).",
+  "outputFormat": "A single integer: the number of connected components.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// union-find, or a BFS/DFS from every unvisited node, both work\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5 2\n0 1\n2 3",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "4 3\n0 1\n1 2\n2 3",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "6 0",
+    "expectedOutput": "6",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "MEDIUM",
+  "pattern": "Two Pointers",
+  "description": "Given an array of heights (one vertical line per index), print the maximum area of water that can be contained between any two lines and the x-axis.",
+  "constraints": "2 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers (the heights).",
+  "outputFormat": "A single integer: the maximum area.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// two pointers from both ends: area = min(h[l],h[r]) * (r-l); always move the pointer at the shorter line inward\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 8 6 2 5 4 8 3 7",
+    "expectedOutput": "49",
+    "isHidden": false
+   },
+   {
+    "input": "1 1",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "4 3 2 1 4",
+    "expectedOutput": "16",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "count-inversions",
+  "title": "Count Inversions",
+  "difficulty": "HARD",
+  "pattern": "Recursion",
+  "description": "Given an array, count the number of pairs (i, j) where i < j and array[i] > array[j] (an 'inversion').",
+  "constraints": "1 <= n <= 2000",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer: the inversion count.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is your array; O(n^2) is fine for n <= 2000\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 4 1 3 5",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "5 4 3 2 1",
+    "expectedOutput": "10",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "count-leaf-nodes",
+  "title": "Count Leaf Nodes",
+  "difficulty": "EASY",
+  "pattern": "Trees",
+  "description": "A binary tree with n nodes is given as an array in level order (0-indexed: for node i, its children are at 2i+1 and 2i+2, within bounds). Print the number of leaf nodes (nodes with no children).",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the level-order array).",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// node i is a leaf when both 2i+1 and 2i+2 are out of bounds (>= n)\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5 6 7",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "count-set-bits",
+  "title": "Count Set Bits",
+  "difficulty": "EASY",
+  "pattern": "Bit Manipulation",
+  "description": "Print the number of set bits (1s) in the binary representation of the given non-negative integer.",
+  "constraints": "0 <= n <= 10^9",
+  "inputFormat": "One line: a non-negative integer.",
+  "outputFormat": "A single integer: the count of set bits.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// n.toString(2) gives the binary representation as a string\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "7",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "8",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "255",
+    "expectedOutput": "8",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "count-subsets-sum-k",
+  "title": "Count Subsets with Sum K",
+  "difficulty": "MEDIUM",
+  "pattern": "Recursion",
+  "description": "Given an array of non-negative integers and a target sum K, print the number of subsets (by index — duplicate values at different positions count separately) whose elements sum to exactly K.",
+  "constraints": "1 <= n <= 100, 0 <= K <= 1000",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer K.",
+  "outputFormat": "A single integer: the number of subsets.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// recurrence: count(i, sum) = count(i+1, sum) [skip] + count(i+1, sum - arr[i]) [take, if arr[i] <= sum]\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 3\n6",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "1 1 1 1\n2",
+    "expectedOutput": "6",
+    "isHidden": false
+   },
+   {
+    "input": "5\n0",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "count-vowels",
+  "title": "Count Vowels",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Print the number of vowels (a, e, i, o, u — case-insensitive) in the given string.",
+  "constraints": "1 <= length <= 1000",
+  "inputFormat": "One line: a string.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is your string\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "Hello World",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "xyz",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "AEIOUaeiou",
+    "expectedOutput": "10",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "count-zero-sum-triplets",
+  "title": "Count Triplets with Zero Sum",
+  "difficulty": "MEDIUM",
+  "pattern": "Two Pointers",
+  "description": "Given an array, count the number of index triplets (i, j, k) with i < j < k such that array[i] + array[j] + array[k] equals 0. Print that count.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer: the triplet count.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// sort the array, fix each index i, then use two pointers on the rest to find pairs summing to -array[i]\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "-1 0 1 2 -1 -4",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "0 0 0",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "course-schedule-feasibility",
+  "title": "Course Schedule Feasibility",
+  "difficulty": "MEDIUM",
+  "pattern": "Graphs",
+  "description": "There are n courses (0-indexed) and a list of prerequisite pairs 'a b' meaning course b must be completed before course a. Print \"true\" if it's possible to finish all courses, else \"false\" (i.e., there is no cycle).",
+  "constraints": "1 <= n <= 1000, 0 <= number of prerequisite pairs <= 10^4",
+  "inputFormat": "Line 1: 'n p' (n courses, p prerequisite pairs). Next p lines: 'a b'.",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// Kahn's algorithm: repeatedly remove zero-indegree nodes; all courses finish iff every node gets removed\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 1\n1 0",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "2 2\n1 0\n0 1",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "3 2\n1 0\n2 1",
+    "expectedOutput": "true",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "detect-cycle-undirected-graph",
+  "title": "Detect Cycle in an Undirected Graph",
+  "difficulty": "MEDIUM",
+  "pattern": "Graphs",
+  "description": "An undirected graph with n nodes (0-indexed) and e edges is given. Print \"true\" if the graph contains a cycle, else \"false\".",
+  "constraints": "1 <= n <= 1000, 0 <= e <= 10^4",
+  "inputFormat": "Line 1: 'n e'. Next e lines: 'u v' (an edge).",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// union-find: if an edge's two endpoints are already in the same set, adding it creates a cycle\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4 4\n0 1\n1 2\n2 3\n3 0",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "4 3\n0 1\n1 2\n2 3",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "5 2\n0 1\n2 3",
+    "expectedOutput": "false",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "dfs-traversal-order",
+  "title": "DFS Traversal Order",
+  "difficulty": "EASY",
+  "pattern": "Graphs",
+  "description": "An undirected graph with n nodes (0-indexed) and e edges is given. Starting from node 0, print the DFS traversal order, space-separated. When a node has multiple unvisited neighbors, visit them in ascending order of node number. Nodes unreachable from 0 are not printed.",
+  "constraints": "1 <= n <= 1000, 0 <= e <= 10^4",
+  "inputFormat": "Line 1: 'n e'. Next e lines: 'u v' (an edge).",
+  "outputFormat": "One line: the DFS order starting at node 0, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// build an adjacency list, sort each node's neighbors ascending, then run a standard recursive/stack-based DFS from 0\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5 4\n0 1\n0 2\n1 3\n2 4",
+    "expectedOutput": "0 1 3 2 4",
+    "isHidden": false
+   },
+   {
+    "input": "3 2\n0 1\n1 2",
+    "expectedOutput": "0 1 2",
+    "isHidden": false
+   },
+   {
+    "input": "4 2\n0 2\n0 3",
+    "expectedOutput": "0 2 3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "diameter-of-binary-tree",
+  "title": "Diameter of Binary Tree",
+  "difficulty": "HARD",
+  "pattern": "Trees",
+  "description": "A binary tree with n nodes is given as an array in level order (0-indexed: for node i, its children are at 2i+1 and 2i+2, within bounds). Print the diameter of the tree: the number of edges on the longest path between any two nodes (the path may or may not pass through the root).",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the level-order array).",
+  "outputFormat": "A single integer: the diameter, in edges.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// recurse computing height per node, and at each node track leftHeight + rightHeight + 2 as a diameter candidate\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5 6 7",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "evaluate-postfix-expression",
+  "title": "Evaluate Postfix Expression",
+  "difficulty": "MEDIUM",
+  "pattern": "Stacks & Queues",
+  "description": "Given a postfix (Reverse Polish Notation) expression as space-separated tokens (integers and the operators + - * /), print the result. Division truncates toward zero.",
+  "constraints": "1 <= number of tokens <= 10^4",
+  "inputFormat": "One line: space-separated tokens.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// push numbers; on an operator, pop the top two (b then a), apply a OP b, and push the result back\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 3 4 * +",
+    "expectedOutput": "14",
+    "isHidden": false
+   },
+   {
+    "input": "5 1 2 + 4 * + 3 -",
+    "expectedOutput": "14",
+    "isHidden": false
+   },
+   {
+    "input": "4 13 5 / +",
+    "expectedOutput": "6",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "factorial",
+  "title": "Factorial",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Print N factorial (N!).",
+  "constraints": "0 <= N <= 12",
+  "inputFormat": "One line: integer N.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// const n = Number(input[0])\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5",
+    "expectedOutput": "120",
+    "isHidden": false
+   },
+   {
+    "input": "0",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "10",
+    "expectedOutput": "3628800",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "fibonacci-number",
+  "title": "Fibonacci Number",
+  "difficulty": "EASY",
+  "pattern": "Dynamic Programming",
+  "description": "Print the nth Fibonacci number, where fib(0) = 0, fib(1) = 1, and fib(n) = fib(n-1) + fib(n-2).",
+  "constraints": "0 <= n <= 40",
+  "inputFormat": "One line: integer n.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// build it up iteratively from fib(0) and fib(1) — no need for slow plain recursion\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5",
+    "expectedOutput": "5",
+    "isHidden": false
+   },
+   {
+    "input": "10",
+    "expectedOutput": "55",
+    "isHidden": false
+   },
+   {
+    "input": "0",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "find-minimum-rotated-sorted-array",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "difficulty": "MEDIUM",
+  "pattern": "Binary Search",
+  "description": "A sorted array (with distinct values) has been rotated an unknown number of times. Print the minimum element.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// binary search: compare arr[mid] to arr[hi] to decide which half the minimum must be in\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "3 4 5 1 2",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "4 5 6 7 0 1 2",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "11 13 15 17",
+    "expectedOutput": "11",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "first-and-last-occurrence",
+  "title": "First and Last Occurrence of an Element",
+  "difficulty": "MEDIUM",
+  "pattern": "Binary Search",
+  "description": "Given a sorted array (with possible duplicates) and a target, print the first and last index at which the target appears, space-separated. If the target is absent, print '-1 -1'.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "Line 1: space-separated sorted integers. Line 2: target integer.",
+  "outputFormat": "Two integers, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// two binary searches: one biased to find the leftmost match, one for the rightmost\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5 7 7 8 8 10\n8",
+    "expectedOutput": "3 4",
+    "isHidden": false
+   },
+   {
+    "input": "5 7 7 8 8 10\n6",
+    "expectedOutput": "-1 -1",
+    "isHidden": false
+   },
+   {
+    "input": "1 1 1 1\n1",
+    "expectedOutput": "0 3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "fizzbuzz",
+  "title": "FizzBuzz",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Print numbers from 1 to N, one per line. For multiples of 3 print \"Fizz\", of 5 print \"Buzz\", of both print \"FizzBuzz\".",
+  "constraints": "1 <= N <= 100",
+  "inputFormat": "One line: integer N.",
+  "outputFormat": "N lines as described above.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// const n = Number(input[0])\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5",
+    "expectedOutput": "1\n2\nFizz\n4\nBuzz",
+    "isHidden": false
+   },
+   {
+    "input": "15",
+    "expectedOutput": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz",
+    "isHidden": false
+   },
+   {
+    "input": "3",
+    "expectedOutput": "1\n2\nFizz",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "gcd-of-two-numbers",
+  "title": "GCD of Two Numbers",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Print the greatest common divisor of two integers.",
+  "constraints": "1 <= a, b <= 10^6",
+  "inputFormat": "One line: two space-separated integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// const [a, b] = input[0].split(\" \").map(Number)\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "12 18",
+    "expectedOutput": "6",
+    "isHidden": false
+   },
+   {
+    "input": "17 5",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "100 75",
+    "expectedOutput": "25",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "height-of-binary-tree",
+  "title": "Height of a Binary Tree",
+  "difficulty": "EASY",
+  "pattern": "Trees",
+  "description": "A binary tree with n nodes is given as an array in level order (0-indexed: for node i, its children are at 2i+1 and 2i+2, within bounds). Print the height of the tree — the number of edges on the longest root-to-leaf path.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the level-order array).",
+  "outputFormat": "A single integer: the height, in edges.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// recurse: height(i) = 1 + max(height(2i+1), height(2i+2)), -1 for an out-of-bounds node\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5 6 7",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "house-robber",
+  "title": "House Robber",
+  "difficulty": "MEDIUM",
+  "pattern": "Dynamic Programming",
+  "description": "Given the amount of money in each house along a street, print the maximum amount you can rob without robbing two adjacent houses.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated non-negative integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// dp: best(i) = max(best(i-1), best(i-2) + house[i]) — track just the last two values\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 1",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "2 7 9 3 1",
+    "expectedOutput": "12",
+    "isHidden": false
+   },
+   {
+    "input": "5",
+    "expectedOutput": "5",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "integer-square-root",
+  "title": "Integer Square Root",
+  "difficulty": "EASY",
+  "pattern": "Binary Search",
+  "description": "Given a non-negative integer n, print floor(sqrt(n)) — the largest integer whose square is <= n.",
+  "constraints": "0 <= n <= 2*10^9",
+  "inputFormat": "One line: a non-negative integer.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// binary search on the answer from 0 to n, checking mid*mid against n\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "8",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "0",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "job-sequencing-maximize-profit",
+  "title": "Job Sequencing to Maximize Profit",
+  "difficulty": "HARD",
+  "pattern": "Greedy",
+  "description": "Given N jobs, each with a deadline and a profit, and each job taking exactly 1 unit of time, print the maximum total profit obtainable by scheduling jobs (each job must finish by its deadline, and at most one job runs per time unit).",
+  "constraints": "1 <= N <= 1000, 1 <= deadline <= N",
+  "inputFormat": "Line 1: integer N. Next N lines: 'deadline profit'.",
+  "outputFormat": "A single integer: the maximum total profit.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// sort jobs by profit descending; for each, place it in the latest free time slot at or before its deadline\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4\n4 20\n1 10\n1 40\n1 30",
+    "expectedOutput": "60",
+    "isHidden": false
+   },
+   {
+    "input": "5\n2 100\n1 19\n2 27\n1 25\n3 15",
+    "expectedOutput": "142",
+    "isHidden": false
+   },
+   {
+    "input": "1\n1 5",
+    "expectedOutput": "5",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "josephus-problem",
+  "title": "Josephus Problem",
+  "difficulty": "MEDIUM",
+  "pattern": "Recursion",
+  "description": "n people (numbered 0 to n-1) stand in a circle. Starting the count at position 0, every kth person is eliminated, counting continues around the circle, until only one person remains. Print that person's original 0-indexed position.",
+  "constraints": "1 <= n <= 10^4, 1 <= k <= 10^4",
+  "inputFormat": "Line 1: integer n. Line 2: integer k.",
+  "outputFormat": "A single integer: the 0-indexed survivor position.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// recurrence: survivor(1) = 0; survivor(n) = (survivor(n-1) + k) % n — build it up from 1 to n\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "7\n3",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "1\n5",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "5\n2",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "kth-largest-element",
+  "title": "Kth Largest Element",
+  "difficulty": "MEDIUM",
+  "pattern": "Heaps",
+  "description": "Given an array and an integer k, print the kth largest element (1st largest is the maximum).",
+  "constraints": "1 <= k <= n <= 10^5",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer k.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a min-heap of size k (or a full sort for simplicity) both work\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "3 2 1 5 6 4\n2",
+    "expectedOutput": "5",
+    "isHidden": false
+   },
+   {
+    "input": "3 2 3 1 2 4 5 5 6\n4",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "1\n1",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "largest-rectangle-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "difficulty": "HARD",
+  "pattern": "Stacks & Queues",
+  "description": "Given the heights of histogram bars (each of width 1, standing side by side), print the area of the largest rectangle that fits entirely within the histogram.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated non-negative integers (the heights).",
+  "outputFormat": "A single integer: the maximum area.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a monotonic increasing stack of indices: when a shorter bar appears, pop and finalize rectangles using the popped heights\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 1 5 6 2 3",
+    "expectedOutput": "10",
+    "isHidden": false
+   },
+   {
+    "input": "2 4",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "6 2 5 4 5 1 6",
+    "expectedOutput": "12",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "lca-in-bst",
+  "title": "Lowest Common Ancestor in a BST",
+  "difficulty": "MEDIUM",
+  "pattern": "Trees",
+  "description": "Given a sequence of distinct integers inserted (in order) into an initially empty binary search tree, and two values p and q known to be present, print the value of their lowest common ancestor.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "Line 1: space-separated distinct integers (the insertion order). Line 2: 'p q'.",
+  "outputFormat": "A single integer: the LCA's value.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// starting at the root, if both p and q are smaller go left, if both larger go right, otherwise you're at the LCA\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "6 2 8 0 4 7 9 3 5\n2 8",
+    "expectedOutput": "6",
+    "isHidden": false
+   },
+   {
+    "input": "6 2 8 0 4 7 9 3 5\n2 4",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "5 3 8 1 4\n1 4",
+    "expectedOutput": "3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-common-prefix",
+  "title": "Longest Common Prefix",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given N strings, print the longest common prefix shared by all of them, or an empty line if none.",
+  "constraints": "1 <= N <= 200",
+  "inputFormat": "Line 1: integer N. Next N lines: one string each.",
+  "outputFormat": "A single line: the longest common prefix (may be empty).",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is N, input[1..N] are the strings\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "3\nflower\nflow\nflight",
+    "expectedOutput": "fl",
+    "isHidden": false
+   },
+   {
+    "input": "2\ndog\ncar",
+    "expectedOutput": "",
+    "isHidden": false
+   },
+   {
+    "input": "2\ninterview\ninternet",
+    "expectedOutput": "inte",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "MEDIUM",
+  "pattern": "Dynamic Programming",
+  "description": "Given two strings, print the length of their longest common subsequence.",
+  "constraints": "1 <= length of each string <= 1000",
+  "inputFormat": "Line 1: first string. Line 2: second string.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// classic 2D DP: dp[i][j] = dp[i-1][j-1]+1 if the characters match, else max(dp[i-1][j], dp[i][j-1])\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "abcde\nace",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "abc\nabc",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "abc\ndef",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-consecutive-sequence",
+  "title": "Longest Consecutive Sequence",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an unsorted array of integers, print the length of the longest run of consecutive integers that can be formed using its elements (order in the array doesn't matter).",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// put every value in a Set; only start counting a run from a value whose (value - 1) is absent, for O(n) total\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "100 4 200 1 3 2",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "0 3 7 2 5 8 4 6 0 1",
+    "expectedOutput": "9",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 0 1",
+    "expectedOutput": "3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "difficulty": "HARD",
+  "pattern": "Dynamic Programming",
+  "description": "Given an array of integers, print the length of the longest strictly increasing subsequence.",
+  "constraints": "1 <= n <= 500",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is your array; O(n^2) DP is fine\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "10 9 2 5 3 7 101 18",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "0 1 0 3 2 3",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "7 7 7 7",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given a string, print its longest palindromic substring. If more than one substring of the maximum length exists, print the one that starts earliest (leftmost).",
+  "constraints": "1 <= length <= 2000",
+  "inputFormat": "One line: a string.",
+  "outputFormat": "One line: the longest palindromic substring.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// expand around each center (both odd-length and even-length centers), tracking the longest palindrome found so far\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "babad",
+    "expectedOutput": "bab",
+    "isHidden": false
+   },
+   {
+    "input": "cbbd",
+    "expectedOutput": "bb",
+    "isHidden": false
+   },
+   {
+    "input": "a",
+    "expectedOutput": "a",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "longest-substring-without-repeating",
+  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "MEDIUM",
+  "pattern": "Sliding Window",
+  "description": "Given a string, print the length of the longest substring without repeating characters.",
+  "constraints": "1 <= length <= 5000",
+  "inputFormat": "One line: a string.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a growing/shrinking window with a set of seen characters solves this in O(n)\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "abcabcbb",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "bbbbb",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "pwwkew",
+    "expectedOutput": "3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "majority-element",
+  "title": "Majority Element",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an array where one element appears more than n/2 times, print that element (Boyer-Moore voting works in O(n) with O(1) space, though counting is fine too).",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// track a candidate and a count; flip/adjust the candidate whenever count hits 0\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 2 1 1 1 2 2",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "3 2 3",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "matrix-transpose",
+  "title": "Matrix Transpose",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an R x C matrix, print its transpose (C x R), one row per line, space-separated.",
+  "constraints": "1 <= R, C <= 100",
+  "inputFormat": "Line 1: R and C. Next R lines: C space-separated integers each.",
+  "outputFormat": "C lines, each with R space-separated integers.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is 'R C', input[1..R] are the matrix rows\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 3\n1 2 3\n4 5 6",
+    "expectedOutput": "1 4\n2 5\n3 6",
+    "isHidden": false
+   },
+   {
+    "input": "1 1\n7",
+    "expectedOutput": "7",
+    "isHidden": false
+   },
+   {
+    "input": "3 2\n1 2\n3 4\n5 6",
+    "expectedOutput": "1 3 5\n2 4 6",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "max-non-overlapping-intervals",
+  "title": "Maximum Non-overlapping Intervals",
+  "difficulty": "MEDIUM",
+  "pattern": "Greedy",
+  "description": "Given N intervals (activities), print the maximum number of intervals that can be selected such that no two selected intervals overlap.",
+  "constraints": "1 <= N <= 10^5",
+  "inputFormat": "Line 1: integer N. Next N lines: 'start end'.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// sort by end time, then greedily take an interval whenever its start is >= the last taken interval's end\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "6\n1 2\n3 4\n0 6\n5 7\n8 9\n5 9",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "3\n1 2\n2 3\n3 4",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "3\n1 10\n2 3\n4 5",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "max-subarray-sum",
+  "title": "Maximum Subarray Sum",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an array of integers, print the largest sum of any contiguous subarray (Kadane's algorithm).",
+  "constraints": "1 <= n <= 10^5, -10^4 <= each value <= 10^4",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer: the maximum subarray sum.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is your array\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "-2 1 -3 4 -1 2 1 -5 4",
+    "expectedOutput": "6",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4",
+    "expectedOutput": "10",
+    "isHidden": false
+   },
+   {
+    "input": "-1 -2 -3",
+    "expectedOutput": "-1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "max-sum-subarray-size-k",
+  "title": "Maximum Sum Subarray of Size K",
+  "difficulty": "EASY",
+  "pattern": "Sliding Window",
+  "description": "Given an array and an integer k, print the maximum sum of any contiguous subarray of size k.",
+  "constraints": "1 <= k <= n <= 10^5",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer k.",
+  "outputFormat": "A single integer: the maximum window sum.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// slide the window: subtract the element leaving, add the one entering\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 1 5 1 3 2\n3",
+    "expectedOutput": "9",
+    "isHidden": false
+   },
+   {
+    "input": "2 3 4 1 5\n2",
+    "expectedOutput": "7",
+    "isHidden": false
+   },
+   {
+    "input": "1 1 1 1\n2",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "merge-intervals",
+  "title": "Merge Intervals",
+  "difficulty": "HARD",
+  "pattern": "Arrays & Hashing",
+  "description": "Given N intervals, merge all overlapping intervals and print the result, one merged interval per line as 'start end', sorted by start.",
+  "constraints": "1 <= N <= 10^4",
+  "inputFormat": "Line 1: integer N. Next N lines: 'start end'.",
+  "outputFormat": "One line per merged interval: 'start end'.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is N, input[1..N] are 'start end' pairs\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4\n1 3\n2 6\n8 10\n15 18",
+    "expectedOutput": "1 6\n8 10\n15 18",
+    "isHidden": false
+   },
+   {
+    "input": "2\n1 4\n4 5",
+    "expectedOutput": "1 5",
+    "isHidden": false
+   },
+   {
+    "input": "1\n1 4",
+    "expectedOutput": "1 4",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "merge-sorted-arrays",
+  "title": "Merge Two Sorted Arrays",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "Given two sorted arrays, print the merged, sorted result as space-separated integers.",
+  "constraints": "0 <= n, m <= 10^4",
+  "inputFormat": "Line 1: first sorted array. Line 2: second sorted array.",
+  "outputFormat": "One line: the merged sorted array, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] and input[1] are your two arrays\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 3 5\n2 4 6",
+    "expectedOutput": "1 2 3 4 5 6",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3\n\n",
+    "expectedOutput": "1 2 3",
+    "isHidden": false
+   },
+   {
+    "input": "5 10\n1 2 20",
+    "expectedOutput": "1 2 5 10 20",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "middle-of-linked-list",
+  "title": "Middle of the Linked List",
+  "difficulty": "EASY",
+  "pattern": "Linked List",
+  "description": "A linked list is given as a sequence of values. Print the value of the middle node. If there are two middle nodes (even length), print the second one.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the list values, head to tail).",
+  "outputFormat": "A single integer: the middle value.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// the middle index (0-based) is Math.floor(n / 2)\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4 5 6",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "1 2",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "minimum-path-sum-grid",
+  "title": "Minimum Path Sum in a Grid",
+  "difficulty": "MEDIUM",
+  "pattern": "Dynamic Programming",
+  "description": "Given a grid of non-negative costs, print the minimum total cost of a path from the top-left to the bottom-right cell, moving only right or down.",
+  "constraints": "1 <= rows, cols <= 200",
+  "inputFormat": "Line 1: 'rows cols'. Next 'rows' lines: 'cols' space-separated integers.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// dp[r][c] = grid[r][c] + min(dp[r-1][c], dp[r][c-1]), with the first row/column handled as edge cases\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "3 3\n1 3 1\n1 5 1\n4 2 1",
+    "expectedOutput": "7",
+    "isHidden": false
+   },
+   {
+    "input": "2 3\n1 2 3\n4 5 6",
+    "expectedOutput": "12",
+    "isHidden": false
+   },
+   {
+    "input": "1 1\n5",
+    "expectedOutput": "5",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "minimum-platforms-needed",
+  "title": "Minimum Platforms Needed",
+  "difficulty": "MEDIUM",
+  "pattern": "Greedy",
+  "description": "Given the arrival and departure times of N trains at a station, print the minimum number of platforms needed so that no train has to wait.",
+  "constraints": "1 <= N <= 10^5",
+  "inputFormat": "Line 1: integer N. Line 2: N space-separated arrival times. Line 3: N space-separated departure times.",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// sort arrivals and departures separately, then sweep both with two pointers, tracking how many trains are on the platform at once\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "6\n900 940 950 1100 1500 1800\n910 1200 1120 1130 1900 2000",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "3\n900 1100 1235\n1000 1200 1240",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "2\n100 200\n150 250",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "missing-number",
+  "title": "Missing Number",
+  "difficulty": "MEDIUM",
+  "pattern": "Arrays & Hashing",
+  "description": "An array contains n distinct numbers from the range [0, n]. Exactly one number in that range is missing. Print the missing number.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer: the missing number.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is your array\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "3 0 1",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "0 1",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "9 6 4 2 3 5 7 0 1",
+    "expectedOutput": "8",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "move-zeroes",
+  "title": "Move Zeroes",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an array, move all zeroes to the end while keeping the relative order of the non-zero elements. Print the result.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "One line: the resulting array, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// collect the non-zero elements in order, then pad with zeroes for the remaining length\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "0 1 0 3 12",
+    "expectedOutput": "1 3 12 0 0",
+    "isHidden": false
+   },
+   {
+    "input": "0 0 1",
+    "expectedOutput": "1 0 0",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3",
+    "expectedOutput": "1 2 3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "n-queens-count",
+  "title": "N-Queens Count",
+  "difficulty": "HARD",
+  "pattern": "Recursion",
+  "description": "Given an integer n, print the number of distinct ways to place n queens on an n x n chessboard such that no two queens attack each other (no shared row, column, or diagonal).",
+  "constraints": "1 <= n <= 9",
+  "inputFormat": "One line: integer n.",
+  "outputFormat": "A single integer: the number of solutions.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// backtrack row by row, tracking used columns and the two diagonal directions (row-col and row+col)\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "8",
+    "expectedOutput": "92",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "next-greater-element",
+  "title": "Next Greater Element",
+  "difficulty": "MEDIUM",
+  "pattern": "Stacks & Queues",
+  "description": "Given an array, for each element print the next element to its right that is greater than it, or -1 if none exists. Print the results space-separated, in the same order as the input.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "One line: space-separated results (same length as input).",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a decreasing monotonic stack of indices solves this in O(n)\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4 5 2 25",
+    "expectedOutput": "5 25 25 -1",
+    "isHidden": false
+   },
+   {
+    "input": "13 7 6 12",
+    "expectedOutput": "-1 12 12 -1",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4",
+    "expectedOutput": "2 3 4 -1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "number-of-islands",
+  "title": "Number of Islands",
+  "difficulty": "MEDIUM",
+  "pattern": "Graphs",
+  "description": "Given a grid of 0s (water) and 1s (land), print the number of islands. An island is a group of 1s connected horizontally or vertically (not diagonally).",
+  "constraints": "1 <= rows, cols <= 300",
+  "inputFormat": "Line 1: 'rows cols'. Next 'rows' lines: 'cols' space-separated 0/1 values.",
+  "outputFormat": "A single integer: the number of islands.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// scan every cell; on an unvisited 1, flood-fill (BFS/DFS) the whole island and mark it visited, then count += 1\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4 4\n1 1 0 0\n1 1 0 0\n0 0 1 0\n0 0 0 1",
+    "expectedOutput": "3",
+    "isHidden": false
+   },
+   {
+    "input": "3 3\n1 1 1\n0 1 0\n1 1 1",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "2 2\n0 0\n0 0",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "palindrome-check",
+  "title": "Palindrome Check",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Print \"true\" if the given string reads the same forwards and backwards, else \"false\".",
+  "constraints": "1 <= length <= 1000, lowercase letters only",
+  "inputFormat": "One line: a string.",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is your string\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "racecar",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "hello",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "a",
+    "expectedOutput": "true",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "peak-index-mountain-array",
+  "title": "Peak Index in a Mountain Array",
+  "difficulty": "MEDIUM",
+  "pattern": "Binary Search",
+  "description": "An array is a 'mountain' if it strictly increases to a single peak and then strictly decreases. Given such an array, print the index of the peak.",
+  "constraints": "3 <= n <= 10^5, the array is guaranteed to be a mountain (so the peak is unique)",
+  "inputFormat": "One line: space-separated integers (a mountain array).",
+  "outputFormat": "A single integer: the peak's index.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// binary search: if arr[mid] < arr[mid+1] the peak is to the right, otherwise it's at mid or to the left\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 1",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "0 2 1 0",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "3 4 5 1",
+    "expectedOutput": "2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "permutations",
+  "title": "Permutations",
+  "difficulty": "MEDIUM",
+  "pattern": "Recursion",
+  "description": "Given an array of distinct integers, print every permutation, one per line, space-separated, in lexicographic order (as if the permutations themselves were sorted).",
+  "constraints": "1 <= n <= 6",
+  "inputFormat": "One line: space-separated distinct integers.",
+  "outputFormat": "n! lines, each a permutation, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// sort the input first, then backtrack: build a path by picking each not-yet-used element in ascending order\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3",
+    "expectedOutput": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1",
+    "isHidden": false
+   },
+   {
+    "input": "1 2",
+    "expectedOutput": "1 2\n2 1",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "power-of-two-check",
+  "title": "Power of Two Check",
+  "difficulty": "EASY",
+  "pattern": "Bit Manipulation",
+  "description": "Print \"true\" if the given positive integer is a power of two, else \"false\".",
+  "constraints": "1 <= n <= 10^9",
+  "inputFormat": "One line: a positive integer.",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a power of two has exactly one set bit — (n & (n - 1)) === 0 checks that\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "16",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "18",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "1",
+    "expectedOutput": "true",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "remove-adjacent-duplicates",
+  "title": "Remove Adjacent Duplicates",
+  "difficulty": "EASY",
+  "pattern": "Stacks & Queues",
+  "description": "Given a string, repeatedly remove any pair of adjacent equal characters until no such pair remains. Print the final string (print an empty line if it becomes empty).",
+  "constraints": "1 <= length <= 10^5, lowercase letters only",
+  "inputFormat": "One line: a string.",
+  "outputFormat": "One line: the resulting string (may be empty).",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// push characters onto a stack; if the next character equals the top, pop instead of pushing\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "abbaca",
+    "expectedOutput": "ca",
+    "isHidden": false
+   },
+   {
+    "input": "azxxzy",
+    "expectedOutput": "ay",
+    "isHidden": false
+   },
+   {
+    "input": "aaaaaaaa",
+    "expectedOutput": "",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "remove-nth-from-end",
+  "title": "Remove Nth Node From End of List",
+  "difficulty": "MEDIUM",
+  "pattern": "Linked List",
+  "description": "A linked list is given as a sequence of values, along with an integer n. Remove the nth node from the end of the list (1-indexed from the end, guaranteed valid) and print the resulting list, space-separated (print an empty line if the list becomes empty).",
+  "constraints": "1 <= n <= length <= 1000",
+  "inputFormat": "Line 1: space-separated integers (the list). Line 2: integer n.",
+  "outputFormat": "One line: the resulting list, space-separated (may be empty).",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// the 0-indexed position to remove is list.length - n\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5\n2",
+    "expectedOutput": "1 2 3 5",
+    "isHidden": false
+   },
+   {
+    "input": "1\n1",
+    "expectedOutput": "",
+    "isHidden": false
+   },
+   {
+    "input": "1 2\n1",
+    "expectedOutput": "1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "reverse-linked-list",
+  "title": "Reverse a Linked List",
+  "difficulty": "EASY",
+  "pattern": "Linked List",
+  "description": "A linked list is given as a sequence of values. Print the values in reverse order, space-separated.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the list values, head to tail).",
+  "outputFormat": "One line: the values reversed, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is your list\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "5 4 3 2 1",
+    "isHidden": false
+   },
+   {
+    "input": "10",
+    "expectedOutput": "10",
+    "isHidden": false
+   },
+   {
+    "input": "7 14 21",
+    "expectedOutput": "21 14 7",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "reverse-string",
+  "title": "Reverse a String",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Print the given string reversed.",
+  "constraints": "1 <= length <= 1000",
+  "inputFormat": "One line: a string (no spaces).",
+  "outputFormat": "The reversed string.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is your string\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "hello",
+    "expectedOutput": "olleh",
+    "isHidden": false
+   },
+   {
+    "input": "racecar",
+    "expectedOutput": "racecar",
+    "isHidden": false
+   },
+   {
+    "input": "abcd",
+    "expectedOutput": "dcba",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "reverse-words-in-a-string",
+  "title": "Reverse Words in a String",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given a sentence (which may contain extra spaces between words), print the words in reverse order, separated by a single space, with no leading or trailing spaces.",
+  "constraints": "1 <= length <= 10^4",
+  "inputFormat": "One line: a sentence.",
+  "outputFormat": "One line: the words reversed, single-space separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// split on whitespace, drop any empty pieces from repeated spaces, then reverse and rejoin\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "the sky is blue",
+    "expectedOutput": "blue is sky the",
+    "isHidden": false
+   },
+   {
+    "input": "a good   example",
+    "expectedOutput": "example good a",
+    "isHidden": false
+   },
+   {
+    "input": "single",
+    "expectedOutput": "single",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "root-to-leaf-path-sum",
+  "title": "Root-to-Leaf Path Sum",
+  "difficulty": "MEDIUM",
+  "pattern": "Trees",
+  "description": "A binary tree with n nodes is given as an array in level order (0-indexed: for node i, its children are at 2i+1 and 2i+2, within bounds), along with a target sum. Print \"true\" if some root-to-leaf path's values add up to exactly the target, else \"false\".",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "Line 1: space-separated integers (the level-order array). Line 2: integer target.",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// recurse down, subtracting each node's value from the remaining target; at a leaf, check if remaining is 0\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "5 4 8 11 -100 13 4 7 2\n22",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3\n5",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3\n4",
+    "expectedOutput": "true",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "rotate-array",
+  "title": "Rotate Array",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an array and an integer k, rotate the array to the right by k steps and print the result.",
+  "constraints": "1 <= n <= 10^5, 0 <= k <= 10^9",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer k.",
+  "outputFormat": "One line: the rotated array, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// reduce k modulo the array length first, then the last k elements move to the front\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5 6 7\n3",
+    "expectedOutput": "5 6 7 1 2 3 4",
+    "isHidden": false
+   },
+   {
+    "input": "1 2\n3",
+    "expectedOutput": "2 1",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3\n0",
+    "expectedOutput": "1 2 3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "run-length-encoding",
+  "title": "Run-Length Encoding",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given a string, print its run-length encoding: each maximal run of the same character replaced by that character followed by the run's length.",
+  "constraints": "1 <= length <= 10^4",
+  "inputFormat": "One line: a string.",
+  "outputFormat": "One line: the encoded string.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// scan the string, counting how long each run of identical characters is as you go\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "aaabbc",
+    "expectedOutput": "a3b2c1",
+    "isHidden": false
+   },
+   {
+    "input": "abcd",
+    "expectedOutput": "a1b1c1d1",
+    "isHidden": false
+   },
+   {
+    "input": "aabbccdd",
+    "expectedOutput": "a2b2c2d2",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "search-insert-position",
+  "title": "Search Insert Position",
+  "difficulty": "EASY",
+  "pattern": "Binary Search",
+  "description": "Given a sorted array and a target, print the index of the target if found. If not found, print the index where it would be inserted to keep the array sorted.",
+  "constraints": "1 <= n <= 10^5, array is sorted ascending with distinct values",
+  "inputFormat": "Line 1: space-separated sorted integers. Line 2: target integer.",
+  "outputFormat": "A single integer: the index.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// standard binary search — when it ends without finding the target, lo is the insert position\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 3 5 6\n5",
+    "expectedOutput": "2",
+    "isHidden": false
+   },
+   {
+    "input": "1 3 5 6\n2",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "1 3 5 6\n7",
+    "expectedOutput": "4",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "single-number",
+  "title": "Single Number",
+  "difficulty": "EASY",
+  "pattern": "Bit Manipulation",
+  "description": "Given an array where every element appears exactly twice except for one element which appears exactly once, print that unique element.",
+  "constraints": "1 <= n <= 10^5 (n is odd)",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer: the element that appears once.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// XOR every element together — pairs cancel out (x ^ x = 0), leaving the unique one\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "4 1 2 1 2",
+    "expectedOutput": "4",
+    "isHidden": false
+   },
+   {
+    "input": "2 2 1",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "5 3 5",
+    "expectedOutput": "3",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "difficulty": "HARD",
+  "pattern": "Sliding Window",
+  "description": "Given an array and an integer k, print the maximum of every contiguous window of size k, space-separated, in order.",
+  "constraints": "1 <= k <= n <= 10^5",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer k.",
+  "outputFormat": "One line: space-separated maxima, one per window.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a deque of indices, kept in decreasing value order, gives O(n) — dropping stale/smaller indices as you go\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 3 -1 -3 5 3 6 7\n3",
+    "expectedOutput": "3 3 5 5 6 7",
+    "isHidden": false
+   },
+   {
+    "input": "9 11\n2",
+    "expectedOutput": "11",
+    "isHidden": false
+   },
+   {
+    "input": "4 -2\n2",
+    "expectedOutput": "4",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "sum-of-all-node-values",
+  "title": "Sum of All Node Values",
+  "difficulty": "EASY",
+  "pattern": "Trees",
+  "description": "A binary tree with n nodes is given as an array in level order (0-indexed: for node i, its children are at 2i+1 and 2i+2, within bounds). Print the sum of all node values.",
+  "constraints": "1 <= n <= 1000",
+  "inputFormat": "One line: space-separated integers (the level-order array).",
+  "outputFormat": "A single integer.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// the tree's values ARE the array — just sum it\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5 6 7",
+    "expectedOutput": "28",
+    "isHidden": false
+   },
+   {
+    "input": "5",
+    "expectedOutput": "5",
+    "isHidden": false
+   },
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "15",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "sum-of-array",
+  "title": "Sum of Array",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given a line of space-separated integers, print their sum.",
+  "constraints": "1 <= n <= 1000, -10^6 <= each value <= 10^6",
+  "inputFormat": "One line: space-separated integers.",
+  "outputFormat": "A single integer: the sum.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0].split(\" \").map(Number) is your array\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 2 3 4 5",
+    "expectedOutput": "15",
+    "isHidden": false
+   },
+   {
+    "input": "-1 -2 3",
+    "expectedOutput": "0",
+    "isHidden": false
+   },
+   {
+    "input": "10",
+    "expectedOutput": "10",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "difficulty": "MEDIUM",
+  "pattern": "Heaps",
+  "description": "Given an array and an integer k, print the k most frequent elements, space-separated, ordered by frequency descending. Break ties by smaller value first.",
+  "constraints": "1 <= k <= number of distinct values <= 10^5",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer k.",
+  "outputFormat": "One line: k values, space-separated.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// count frequencies in a map, then sort entries by (-frequency, value) and take the first k\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "1 1 1 2 2 3\n2",
+    "expectedOutput": "1 2",
+    "isHidden": false
+   },
+   {
+    "input": "1\n1",
+    "expectedOutput": "1",
+    "isHidden": false
+   },
+   {
+    "input": "4 4 4 6 6 7\n2",
+    "expectedOutput": "4 6",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "trapping-rain-water",
+  "title": "Trapping Rain Water",
+  "difficulty": "HARD",
+  "pattern": "Two Pointers",
+  "description": "Given the heights of bars (each of width 1, standing side by side), print the total amount of rain water that would be trapped between them after raining.",
+  "constraints": "1 <= n <= 10^5",
+  "inputFormat": "One line: space-separated non-negative integers (the heights).",
+  "outputFormat": "A single integer: the total trapped water.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// two pointers from both ends, tracking the max height seen from each side — the shorter side determines how much water is trapped at that position\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "0 1 0 2 1 0 1 3 2 1 2 1",
+    "expectedOutput": "6",
+    "isHidden": false
+   },
+   {
+    "input": "4 2 0 3 2 5",
+    "expectedOutput": "9",
+    "isHidden": false
+   },
+   {
+    "input": "1 1",
+    "expectedOutput": "0",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "EASY",
+  "pattern": "Arrays & Hashing",
+  "description": "Given an array and a target, print the 0-indexed positions of the two numbers that add up to the target, space-separated (the earlier index first). Exactly one valid pair exists.",
+  "constraints": "2 <= n <= 10^4",
+  "inputFormat": "Line 1: space-separated integers (the array). Line 2: integer target.",
+  "outputFormat": "Two integers, space-separated: the two indices.",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// a hashmap from value -> index lets you check for target - current in O(1) as you scan\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "2 7 11 15\n9",
+    "expectedOutput": "0 1",
+    "isHidden": false
+   },
+   {
+    "input": "3 2 4\n6",
+    "expectedOutput": "1 2",
+    "isHidden": false
+   },
+   {
+    "input": "3 3\n6",
+    "expectedOutput": "0 1",
+    "isHidden": true
+   }
+  ]
+ },
+ {
+  "slug": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "difficulty": "MEDIUM",
+  "pattern": "Stacks & Queues",
+  "description": "Given a string of `()[]{}`, print \"true\" if brackets are balanced and correctly nested, else \"false\".",
+  "constraints": "1 <= length <= 1000",
+  "inputFormat": "One line: a string of bracket characters.",
+  "outputFormat": "\"true\" or \"false\".",
+  "starterCode": "// Read stdin, compute the answer, print it with console.log\nconst input = require(\"fs\").readFileSync(0, \"utf8\").split(\"\\n\");\n\n// input[0] is your string\n",
+  "solutionExplanation": null,
+  "testCases": [
+   {
+    "input": "()[]{}",
+    "expectedOutput": "true",
+    "isHidden": false
+   },
+   {
+    "input": "(]",
+    "expectedOutput": "false",
+    "isHidden": false
+   },
+   {
+    "input": "{[()]}",
+    "expectedOutput": "true",
+    "isHidden": true
+   }
+  ]
+ }
+]

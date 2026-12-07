@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "maximum-depth-of-binary-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "invert-binary-tree",
+  "title": "Invert Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "same-tree",
+  "title": "Same Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "subtree-of-another-tree",
+  "title": "Subtree of Another Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "balanced-binary-tree",
+  "title": "Balanced Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "binary-tree-level-order-traversal",
+  "title": "Binary Tree Level Order Traversal",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "binary-tree-right-side-view",
+  "title": "Binary Tree Right Side View",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "title": "Lowest Common Ancestor of a BST",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "validate-binary-search-tree",
+  "title": "Validate Binary Search Tree",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "kth-smallest-element-in-a-bst",
+  "title": "Kth Smallest Element in a BST",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "title": "Construct Binary Tree from Preorder and Inorder",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "binary-tree-maximum-path-sum",
+  "title": "Binary Tree Maximum Path Sum",
+  "pattern": "Trees",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "serialize-and-deserialize-binary-tree",
+  "title": "Serialize and Deserialize Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "count-good-nodes-in-binary-tree",
+  "title": "Count Good Nodes in Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "path-sum",
+  "title": "Path Sum",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "symmetric-tree",
+  "title": "Symmetric Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "binary-tree-zigzag-level-order-traversal",
+  "title": "Binary Tree Zigzag Level Order Traversal",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "flatten-binary-tree-to-linked-list",
+  "title": "Flatten Binary Tree to Linked List",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "binary-tree-inorder-traversal",
+  "title": "Binary Tree Inorder Traversal",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "path-sum-ii",
+  "title": "Path Sum II",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ }
+]

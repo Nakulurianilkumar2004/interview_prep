@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "linked-list-cycle-ii",
+  "title": "Linked List Cycle II",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "remove-nth-node-from-end-of-list",
+  "title": "Remove Nth Node From End of List",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "reorder-list",
+  "title": "Reorder List",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "copy-list-with-random-pointer",
+  "title": "Copy List with Random Pointer",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "lru-cache",
+  "title": "LRU Cache",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "merge-k-sorted-lists",
+  "title": "Merge k Sorted Lists",
+  "pattern": "Linked List",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "middle-of-the-linked-list",
+  "title": "Middle of the Linked List",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "palindrome-linked-list",
+  "title": "Palindrome Linked List",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "intersection-of-two-linked-lists",
+  "title": "Intersection of Two Linked Lists",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "min-stack",
+  "title": "Min Stack",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "evaluate-reverse-polish-notation",
+  "title": "Evaluate Reverse Polish Notation",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "daily-temperatures",
+  "title": "Daily Temperatures",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "car-fleet",
+  "title": "Car Fleet",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "largest-rectangle-in-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "pattern": "Stacks & Queues",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "next-greater-element-i",
+  "title": "Next Greater Element I",
+  "pattern": "Stacks & Queues",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "implement-queue-using-stacks",
+  "title": "Implement Queue using Stacks",
+  "pattern": "Stacks & Queues",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "decode-string",
+  "title": "Decode String",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "asteroid-collision",
+  "title": "Asteroid Collision",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ }
+]

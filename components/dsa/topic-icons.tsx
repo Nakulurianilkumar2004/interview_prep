@@ -1,0 +1,53 @@
+import {
+  Rows3,
+  Type,
+  Link2,
+  Layers,
+  GitFork,
+  Network,
+  TrendingUp,
+  Zap,
+  Triangle,
+  Search,
+  Repeat,
+  Binary,
+  ArrowLeftRight,
+  MoveHorizontal,
+  Hash,
+  Sigma,
+  Grid3x3,
+  BookOpen,
+  Split,
+  Boxes,
+  type LucideIcon,
+} from "lucide-react";
+
+const TOPIC_ICONS: Record<string, LucideIcon> = {
+  "Arrays & Hashing": Rows3,
+  "Stacks & Queues": Layers,
+  Arrays: Rows3,
+  Strings: Type,
+  "Linked List": Link2,
+  Stacks: Layers,
+  Trees: GitFork,
+  "Binary Search Trees": GitFork,
+  Graphs: Network,
+  "Dynamic Programming": TrendingUp,
+  Greedy: Zap,
+  Heaps: Triangle,
+  "Binary Search": Search,
+  Searching: Search,
+  Recursion: Repeat,
+  "Bit Manipulation": Binary,
+  "Sliding Window": ArrowLeftRight,
+  "Two Pointers": MoveHorizontal,
+  Hashing: Hash,
+  Math: Sigma,
+  Matrices: Grid3x3,
+  Basics: BookOpen,
+  "Divide and Conquer": Split,
+};
+
+export function getTopicIcon(topic: string): LucideIcon {
+  return TOPIC_ICONS[topic] ?? Boxes;
+}

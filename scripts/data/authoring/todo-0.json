@@ -1,0 +1,476 @@
+[
+ {
+  "slug": "01-knapsack",
+  "title": "0/1 Knapsack",
+  "pattern": "Dynamic Programming",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "anagram-check",
+  "title": "Anagram Check",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "bfs-traversal-order",
+  "title": "BFS Traversal Order",
+  "pattern": "Graphs",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "binary-tree-level-sums",
+  "title": "Binary Tree Level Order Sums",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "bst-height-sequential-insertions",
+  "title": "BST Height After Sequential Insertions",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "ceiling-in-bst",
+  "title": "Ceiling in a BST",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "pattern": "Dynamic Programming",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "connect-ropes-minimum-cost",
+  "title": "Connect Ropes with Minimum Cost",
+  "pattern": "Heaps",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "connected-components",
+  "title": "Number of Connected Components",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "count-inversions",
+  "title": "Count Inversions",
+  "pattern": "Recursion",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "count-leaf-nodes",
+  "title": "Count Leaf Nodes",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "count-set-bits",
+  "title": "Count Set Bits",
+  "pattern": "Bit Manipulation",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "count-subsets-sum-k",
+  "title": "Count Subsets with Sum K",
+  "pattern": "Recursion",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "count-vowels",
+  "title": "Count Vowels",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "count-zero-sum-triplets",
+  "title": "Count Triplets with Zero Sum",
+  "pattern": "Two Pointers",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "course-schedule-feasibility",
+  "title": "Course Schedule Feasibility",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "detect-cycle-undirected-graph",
+  "title": "Detect Cycle in an Undirected Graph",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "dfs-traversal-order",
+  "title": "DFS Traversal Order",
+  "pattern": "Graphs",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "diameter-of-binary-tree",
+  "title": "Diameter of Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "evaluate-postfix-expression",
+  "title": "Evaluate Postfix Expression",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "factorial",
+  "title": "Factorial",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "fibonacci-number",
+  "title": "Fibonacci Number",
+  "pattern": "Dynamic Programming",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "find-minimum-rotated-sorted-array",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "first-and-last-occurrence",
+  "title": "First and Last Occurrence of an Element",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "fizzbuzz",
+  "title": "FizzBuzz",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "gcd-of-two-numbers",
+  "title": "GCD of Two Numbers",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "height-of-binary-tree",
+  "title": "Height of a Binary Tree",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "house-robber",
+  "title": "House Robber",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "integer-square-root",
+  "title": "Integer Square Root",
+  "pattern": "Binary Search",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "job-sequencing-maximize-profit",
+  "title": "Job Sequencing to Maximize Profit",
+  "pattern": "Greedy",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "josephus-problem",
+  "title": "Josephus Problem",
+  "pattern": "Recursion",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "kth-largest-element",
+  "title": "Kth Largest Element",
+  "pattern": "Heaps",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "largest-rectangle-histogram",
+  "title": "Largest Rectangle in Histogram",
+  "pattern": "Stacks & Queues",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "lca-in-bst",
+  "title": "Lowest Common Ancestor in a BST",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-common-prefix",
+  "title": "Longest Common Prefix",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-consecutive-sequence",
+  "title": "Longest Consecutive Sequence",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-increasing-subsequence",
+  "title": "Longest Increasing Subsequence",
+  "pattern": "Dynamic Programming",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "longest-substring-without-repeating",
+  "title": "Longest Substring Without Repeating Characters",
+  "pattern": "Sliding Window",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "majority-element",
+  "title": "Majority Element",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "matrix-transpose",
+  "title": "Matrix Transpose",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "max-non-overlapping-intervals",
+  "title": "Maximum Non-overlapping Intervals",
+  "pattern": "Greedy",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "max-subarray-sum",
+  "title": "Maximum Subarray Sum",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "max-sum-subarray-size-k",
+  "title": "Maximum Sum Subarray of Size K",
+  "pattern": "Sliding Window",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "merge-intervals",
+  "title": "Merge Intervals",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "merge-sorted-arrays",
+  "title": "Merge Two Sorted Arrays",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "middle-of-linked-list",
+  "title": "Middle of the Linked List",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "minimum-path-sum-grid",
+  "title": "Minimum Path Sum in a Grid",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "minimum-platforms-needed",
+  "title": "Minimum Platforms Needed",
+  "pattern": "Greedy",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "missing-number",
+  "title": "Missing Number",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "move-zeroes",
+  "title": "Move Zeroes",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "n-queens-count",
+  "title": "N-Queens Count",
+  "pattern": "Recursion",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "next-greater-element",
+  "title": "Next Greater Element",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "number-of-islands",
+  "title": "Number of Islands",
+  "pattern": "Graphs",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "palindrome-check",
+  "title": "Palindrome Check",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "peak-index-mountain-array",
+  "title": "Peak Index in a Mountain Array",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "permutations",
+  "title": "Permutations",
+  "pattern": "Recursion",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "power-of-two-check",
+  "title": "Power of Two Check",
+  "pattern": "Bit Manipulation",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "remove-adjacent-duplicates",
+  "title": "Remove Adjacent Duplicates",
+  "pattern": "Stacks & Queues",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "remove-nth-from-end",
+  "title": "Remove Nth Node From End of List",
+  "pattern": "Linked List",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "reverse-linked-list",
+  "title": "Reverse a Linked List",
+  "pattern": "Linked List",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "reverse-string",
+  "title": "Reverse a String",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "reverse-words-in-a-string",
+  "title": "Reverse Words in a String",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "root-to-leaf-path-sum",
+  "title": "Root-to-Leaf Path Sum",
+  "pattern": "Trees",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "rotate-array",
+  "title": "Rotate Array",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "run-length-encoding",
+  "title": "Run-Length Encoding",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "search-insert-position",
+  "title": "Search Insert Position",
+  "pattern": "Binary Search",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "single-number",
+  "title": "Single Number",
+  "pattern": "Bit Manipulation",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "pattern": "Sliding Window",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "sum-of-all-node-values",
+  "title": "Sum of All Node Values",
+  "pattern": "Trees",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "sum-of-array",
+  "title": "Sum of Array",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "pattern": "Heaps",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "trapping-rain-water",
+  "title": "Trapping Rain Water",
+  "pattern": "Two Pointers",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "pattern": "Stacks & Queues",
+  "difficulty": "MEDIUM"
+ }
+]

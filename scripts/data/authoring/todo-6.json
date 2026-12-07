@@ -1,0 +1,128 @@
+[
+ {
+  "slug": "house-robber-ii",
+  "title": "House Robber II",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "decode-ways",
+  "title": "Decode Ways",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "coin-change",
+  "title": "Coin Change",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "maximum-product-subarray",
+  "title": "Maximum Product Subarray",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "word-break",
+  "title": "Word Break",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "partition-equal-subset-sum",
+  "title": "Partition Equal Subset Sum",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "unique-paths",
+  "title": "Unique Paths",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "edit-distance",
+  "title": "Edit Distance",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "coin-change-ii",
+  "title": "Coin Change II",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "target-sum",
+  "title": "Target Sum",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "interleaving-string",
+  "title": "Interleaving String",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "pattern": "Dynamic Programming",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "burst-balloons",
+  "title": "Burst Balloons",
+  "pattern": "Dynamic Programming",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "regular-expression-matching",
+  "title": "Regular Expression Matching",
+  "pattern": "Dynamic Programming",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "minimum-path-sum",
+  "title": "Minimum Path Sum",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "triangle",
+  "title": "Triangle",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "jump-game",
+  "title": "Jump Game",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "jump-game-ii",
+  "title": "Jump Game II",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "coin-change-minimum-coins",
+  "title": "Coin Change (Minimum Coins)",
+  "pattern": "Dynamic Programming",
+  "difficulty": "MEDIUM"
+ }
+]

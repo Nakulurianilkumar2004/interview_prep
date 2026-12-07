@@ -1,0 +1,152 @@
+[
+ {
+  "slug": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "valid-anagram",
+  "title": "Valid Anagram",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "group-anagrams",
+  "title": "Group Anagrams",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "product-of-array-except-self",
+  "title": "Product of Array Except Self",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "maximum-subarray",
+  "title": "Maximum Subarray",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "subarray-sum-equals-k",
+  "title": "Subarray Sum Equals K",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "set-matrix-zeroes",
+  "title": "Set Matrix Zeroes",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "spiral-matrix",
+  "title": "Spiral Matrix",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "rotate-image",
+  "title": "Rotate Image",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "find-the-duplicate-number",
+  "title": "Find the Duplicate Number",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "first-missing-positive",
+  "title": "First Missing Positive",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "sort-colors",
+  "title": "Sort Colors",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "next-permutation",
+  "title": "Next Permutation",
+  "pattern": "Arrays & Hashing",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "search-in-rotated-sorted-array",
+  "title": "Search in Rotated Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "find-first-and-last-position-of-element-in-sorted-array",
+  "title": "First and Last Position of Element in Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "koko-eating-bananas",
+  "title": "Koko Eating Bananas",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "median-of-two-sorted-arrays",
+  "title": "Median of Two Sorted Arrays",
+  "pattern": "Binary Search",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "time-based-key-value-store",
+  "title": "Time Based Key-Value Store",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "search-a-2d-matrix",
+  "title": "Search a 2D Matrix",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "sqrtx",
+  "title": "Sqrt(x)",
+  "pattern": "Binary Search",
+  "difficulty": "EASY"
+ },
+ {
+  "slug": "find-peak-element",
+  "title": "Find Peak Element",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "capacity-to-ship-packages-within-d-days",
+  "title": "Capacity to Ship Packages Within D Days",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ },
+ {
+  "slug": "split-array-largest-sum",
+  "title": "Split Array Largest Sum",
+  "pattern": "Binary Search",
+  "difficulty": "HARD"
+ },
+ {
+  "slug": "single-element-in-a-sorted-array",
+  "title": "Single Element in a Sorted Array",
+  "pattern": "Binary Search",
+  "difficulty": "MEDIUM"
+ }
+]
