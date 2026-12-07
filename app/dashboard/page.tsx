@@ -60,7 +60,7 @@ export default async function DashboardPage() {
     "/dashboard/tracker": tracked > 0 ? `${tracked} tracked` : undefined,
     "/dashboard/quizzes": quizzesLeft === null ? "Unlimited" : `${quizzesLeft} left today`,
     "/dashboard/dsa": dsa.solvedCount > 0 ? `${dsa.solvedCount} solved` : undefined,
-    "/dashboard/builder": "14 templates",
+    "/dashboard/builder": "15 templates",
     "/dashboard/settings": profile?.isPublic ? "Public" : undefined,
   };
 

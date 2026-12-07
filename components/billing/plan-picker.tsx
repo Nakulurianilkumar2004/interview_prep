@@ -113,7 +113,7 @@ export function PlanPicker({ plans, isPro }: { plans: PassPlan[]; isPro: boolean
                     `${plan.durationDays} days of Pro access`,
                     `${plan.scanCredits} AI ATS scans`,
                     "Unlimited quizzes + full explanations",
-                    "All 14 resume templates",
+                    "All 15 resume templates",
                     "Full HR & referral template pack",
                   ].map((line) => (
                     <li key={line} className="flex items-center gap-2">
