@@ -6,6 +6,7 @@ import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/auth/password-input";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -44,21 +45,20 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-3">
+    <form onSubmit={onSubmit} className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor="name">Full name</Label>
-        <Input id="name" name="name" autoComplete="name" required minLength={2} maxLength={100} />
+        <Input className="h-11 text-base md:text-sm" id="name" name="name" autoComplete="name" required minLength={2} maxLength={100} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="email">Email</Label>
-        <Input id="email" name="email" type="email" autoComplete="email" required />
+        <Input className="h-11 text-base md:text-sm" id="email" name="email" type="email" autoComplete="email" required />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="password">Password</Label>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="new-password"
           required
           minLength={8}
@@ -71,7 +71,7 @@ export function RegisterForm() {
           {error}
         </p>
       )}
-      <Button type="submit" className="w-full" disabled={pending}>
+      <Button type="submit" className="h-11 w-full rounded-xl text-sm font-semibold" disabled={pending}>
         {pending ? "Creating account..." : "Create account"}
       </Button>
     </form>

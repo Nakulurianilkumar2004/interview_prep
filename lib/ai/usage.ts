@@ -7,18 +7,16 @@ export async function recordAiUsage(entry: {
   model: string;
   inputTokens: number;
   outputTokens: number;
-  /** USD cost reported by OpenRouter; 0 when the provider didn't report one. */
-  reportedCost?: number;
   requestId?: string;
 }) {
   await db.insert(aiUsage).values({
     userId: entry.userId,
     feature: entry.feature,
-    provider: "openrouter",
+    provider: "gemini",
     model: entry.model,
     inputTokens: entry.inputTokens,
     outputTokens: entry.outputTokens,
-    estimatedCost: entry.reportedCost ?? 0,
+    estimatedCost: 0, // free tier
     requestId: entry.requestId,
   });
 }

@@ -13,6 +13,10 @@ type LimiterConfig = { name: string; limit: number; windowSeconds: number };
 
 const LIMITERS = {
   ai: { name: "ai", limit: 8, windowSeconds: 60 },
+  interview: { name: "interview", limit: 30, windowSeconds: 60 },
+  aptitude: { name: "aptitude", limit: 20, windowSeconds: 60 },
+  // Password and profile changes.
+  account: { name: "account", limit: 8, windowSeconds: 60 },
   // Guards the CPU-bound PDF text extraction.
   pdf: { name: "pdf-parse", limit: 5, windowSeconds: 60 },
   submit: { name: "dsa-submit", limit: 10, windowSeconds: 60 },
@@ -65,6 +69,9 @@ async function check(cfg: LimiterConfig, identifier: string): Promise<RateLimitR
 }
 
 export const checkAiLimit = (userId: string) => check(LIMITERS.ai, userId);
+export const checkInterviewLimit = (userId: string) => check(LIMITERS.interview, userId);
+export const checkAptitudeLimit = (userId: string) => check(LIMITERS.aptitude, userId);
+export const checkAccountLimit = (userId: string) => check(LIMITERS.account, userId);
 export const checkPdfParseLimit = (userId: string) => check(LIMITERS.pdf, userId);
 export const checkDsaSubmitLimit = (userId: string) => check(LIMITERS.submit, userId);
 export const checkDsaTestsLimit = (userId: string) => check(LIMITERS.dsaTests, userId);

@@ -14,13 +14,11 @@ export const TONES: Record<Tone, { tile: string; icon: string }> = {
 };
 
 export const MODULE_TONES: Record<string, Tone> = {
-  "/dashboard/ats": "blue",
-  "/dashboard/jobs": "green",
-  "/dashboard/tracker": "violet",
-  "/dashboard/quizzes": "amber",
-  "/dashboard/dsa": "teal",
+  "/dashboard/ats": "indigo",
+  "/dashboard/dsa": "green",
   "/dashboard/builder": "rose",
-  "/dashboard/toolkit": "green",
-  "/dashboard/settings": "indigo",
+  "/dashboard/interview": "violet",
+  "/dashboard/aptitude": "amber",
+  "/dashboard/companies": "teal",
   "/dashboard/billing": "orange",
 };

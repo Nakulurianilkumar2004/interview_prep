@@ -1,9 +1,11 @@
-import { and, asc, count, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { dsaProblems, dsaProgress, dsaSubmissions, dsaTestCases } from "@/lib/db/schema";
 import { gradeResults, type CaseResult, type SubmissionStatus } from "@/lib/dsa/verdict";
 import type { LanguageId } from "@/lib/dsa/languages";
 import { updateProgress } from "@/services/dsa.service";
+import { isPro } from "@/lib/billing/entitlements";
+import { canOpenProblem } from "@/lib/billing/limits";
 import type { SubmitClientResultsInput } from "@/validators/dsa";
 
 export type { CaseResult, SubmissionStatus };
@@ -19,14 +21,12 @@ export type Verdict = {
 };
 
 /** A problem is solvable in-platform when it has a statement and test cases. */
+const isSolvable = sql`${dsaProblems.description} <> '' and exists (select 1 from dsa_test_cases t where t.problem_id = ${dsaProblems.id})`;
+
+// One query, not two: every round trip to the database adds to the page load.
 async function findSolvableProblem(where: ReturnType<typeof eq>) {
-  const [problem] = await db.select().from(dsaProblems).where(where).limit(1);
-  if (!problem || !problem.description) return null;
-  const [row] = await db
-    .select({ value: count() })
-    .from(dsaTestCases)
-    .where(eq(dsaTestCases.problemId, problem.id));
-  return Number(row?.value ?? 0) > 0 ? problem : null;
+  const [problem] = await db.select().from(dsaProblems).where(and(where, isSolvable)).limit(1);
+  return problem ?? null;
 }
 
 export async function getProblemForSolve(userId: string, slug: string) {
@@ -75,9 +75,7 @@ export async function getNeighbours(slug: string) {
   const rows = await db
     .select({ slug: dsaProblems.slug, title: dsaProblems.title })
     .from(dsaProblems)
-    .where(
-      sql`${dsaProblems.description} is not null and exists (select 1 from dsa_test_cases t where t.problem_id = ${dsaProblems.id})`,
-    )
+    .where(isSolvable)
     .orderBy(asc(dsaProblems.orderIndex));
   const i = rows.findIndex((r) => r.slug === slug);
   return {
@@ -140,6 +138,15 @@ export async function judgeBrowserResults(
     .where(eq(dsaTestCases.problemId, input.problemId))
     .orderBy(asc(dsaTestCases.isHidden));
   if (tests.length === 0) return null;
+
+  if (!(await isPro(userId))) {
+    const [problem] = await db
+      .select({ slug: dsaProblems.slug })
+      .from(dsaProblems)
+      .where(eq(dsaProblems.id, input.problemId))
+      .limit(1);
+    if (!canOpenProblem(problem?.slug ?? "", false)) return { error: "This problem is on Pro." };
+  }
 
   const outcome = gradeResults(tests, input.results);
   if ("error" in outcome) return outcome;

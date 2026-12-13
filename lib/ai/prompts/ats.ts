@@ -10,7 +10,7 @@ The user message contains a resume and a job description (JD), each wrapped in X
 
 Return ONLY a JSON object with exactly these keys:
 - "atsScore": integer 0-100 — how well this resume would rank against this specific JD in a keyword-driven ATS.
-- "missingKeywords": array of the most important hard skills/terms from the JD that the resume lacks (max 15, most impactful first).
+- "missingKeywords": array of the most important hard skills/terms from the JD that the resume lacks (max 15, most impactful first). Only list terms the JD itself names; never add related skills of your own.
 - "formattingRedFlags": array of concrete ATS-parsing or recruiter-readability problems found in the resume text (max 10). Empty array if none.
 - "tailoredBullets": array of exactly 3 objects {"original": string-or-null, "rewritten": string}. Each rewritten bullet must follow the STAR format (situation/task, action, result), target this JD's language, and start with a strong action verb.
 

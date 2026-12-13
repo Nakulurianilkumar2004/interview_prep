@@ -8,7 +8,6 @@ import { consumeScanCredit, refundScanCredit } from "@/lib/billing/credits";
 import { generateJson } from "@/lib/ai/gateway";
 import { atsAiReportSchema, type AtsAiReport } from "@/lib/ai/schemas/ats";
 import { ATS_SYSTEM_PROMPT, buildAtsUserPrompt } from "@/lib/ai/prompts/ats";
-import { FREE_MODEL, PRO_MODEL } from "@/lib/ai/providers/openai";
 import { AiLimitExceededError } from "@/lib/ai/limits";
 import { jdTitle } from "@/lib/ats/score";
 import type { RunAtsScanInput } from "@/validators/ats";
@@ -63,19 +62,21 @@ export async function runAtsScan(userId: string, input: RunAtsScanInput): Promis
   if (!source) return { status: "no_credits", precheck };
 
   let aiReport: AtsAiReport;
+  let model: string;
   try {
-    const raw = await generateJson({
+    const { data: raw, model: usedModel } = await generateJson({
       userId,
       feature: "ats_scan",
       systemPrompt: ATS_SYSTEM_PROMPT,
       userPrompt: buildAtsUserPrompt(input.resumeText, input.jdText, precheck),
-      model: source === "WELCOME" ? FREE_MODEL : PRO_MODEL,
+      task: "quality",
       schema: atsAiReportSchema,
     });
     // Anti-fabrication: drop any rewritten bullet that introduces numbers
     // absent from the source resume.
     const { accepted } = filterFabricatedBullets(input.resumeText, raw.tailoredBullets);
     if (accepted.length === 0) throw new Error("All tailored bullets failed the guardrail");
+    model = usedModel;
     aiReport = { ...raw, tailoredBullets: accepted.slice(0, 3) };
   } catch (err) {
     // The credit pays for the deep report — a scan without one is free.
@@ -94,7 +95,7 @@ export async function runAtsScan(userId: string, input: RunAtsScanInput): Promis
         jdText: input.jdText,
         localCheckJson: precheck as unknown as Record<string, unknown>,
         aiReportJson: aiReport as unknown as Record<string, unknown>,
-        model: source === "WELCOME" ? FREE_MODEL : PRO_MODEL,
+        model,
         creditSource: source === "WELCOME" ? "WELCOME" : "PASS",
       })
       .returning({ id: atsScans.id });

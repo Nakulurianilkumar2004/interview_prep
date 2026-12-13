@@ -1,76 +1,77 @@
 import type { ZodType } from "zod";
-import { chatComplete } from "./providers/openai";
+import { chatComplete } from "./providers/gemini";
 import { assertWithinAiAbuseGuard } from "./limits";
 import { recordAiUsage } from "./usage";
-
-export class AiGatewayError extends Error {}
+import { CHAINS, type AiTask } from "./models";
+import { AiBadOutputError, estimateTokens, runWithFallback } from "./router";
+import { dbCooldowns } from "./cooldowns";
 
 type BaseOpts = {
   userId: string;
   feature: string;
   systemPrompt: string;
   userPrompt: string;
-  model?: string;
+  /** Picks the model order from lib/ai/models.ts. */
+  task: AiTask;
+  /** Shorter overall limit for calls the user is actively waiting on. */
+  budgetMs?: number;
 };
 
 /**
- * Single entry point for all OpenRouter calls. Feature code must never
- * import lib/ai/providers/openai directly — this is what enforces the
- * per-user abuse ceiling before the call and logs every call to ai_usage
- * after it. Monetized limits (scan credits) live in lib/billing/credits.ts
- * and are checked by the feature layer, not here.
+ * Single entry point for all AI calls. Feature code must never import
+ * lib/ai/providers directly — this is what enforces the per-user abuse ceiling
+ * before the call, switches models when one is unavailable, and logs every
+ * answered call to ai_usage. Monetized limits (scan credits) live in
+ * lib/billing/credits.ts and are checked by the feature layer, not here.
  */
-export async function generateText(opts: BaseOpts): Promise<string> {
+async function generate<T>(
+  opts: BaseOpts,
+  jsonMode: boolean,
+  parse: (content: string) => T,
+): Promise<{ data: T; model: string }> {
   await assertWithinAiAbuseGuard(opts.userId);
 
-  const result = await chatComplete({
-    systemPrompt: opts.systemPrompt,
-    userPrompt: opts.userPrompt,
-    model: opts.model,
+  return runWithFallback({
+    chain: CHAINS[opts.task],
+    inputTokens: estimateTokens(opts.systemPrompt + opts.userPrompt),
+    cooldowns: dbCooldowns,
+    budgetMs: opts.budgetMs,
+    attempt: async (model) => {
+      const result = await chatComplete({
+        model: model.id,
+        systemPrompt: opts.systemPrompt,
+        userPrompt: opts.userPrompt,
+        jsonMode,
+        timeoutMs: opts.budgetMs,
+      });
+      await recordAiUsage({
+        userId: opts.userId,
+        feature: opts.feature,
+        model: result.model,
+        inputTokens: result.inputTokens,
+        outputTokens: result.outputTokens,
+      });
+      return { data: parse(result.content), model: result.model };
+    },
   });
-
-  await recordAiUsage({
-    userId: opts.userId,
-    feature: opts.feature,
-    model: result.model,
-    inputTokens: result.inputTokens,
-    outputTokens: result.outputTokens,
-    reportedCost: result.reportedCost,
-  });
-
-  return result.content;
 }
 
-export async function generateJson<T>(opts: BaseOpts & { schema: ZodType<T> }): Promise<T> {
-  await assertWithinAiAbuseGuard(opts.userId);
+export function generateText(opts: BaseOpts) {
+  return generate(opts, false, (content) => content);
+}
 
-  const result = await chatComplete({
-    systemPrompt: opts.systemPrompt,
-    userPrompt: opts.userPrompt,
-    jsonMode: true,
-    model: opts.model,
+export function generateJson<T>(opts: BaseOpts & { schema: ZodType<T> }) {
+  return generate(opts, true, (content) => {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(content);
+    } catch {
+      throw new AiBadOutputError("AI response was not valid JSON");
+    }
+    const validated = opts.schema.safeParse(parsed);
+    if (!validated.success) {
+      throw new AiBadOutputError("AI response did not match the expected schema");
+    }
+    return validated.data;
   });
-
-  await recordAiUsage({
-    userId: opts.userId,
-    feature: opts.feature,
-    model: result.model,
-    inputTokens: result.inputTokens,
-    outputTokens: result.outputTokens,
-    reportedCost: result.reportedCost,
-  });
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(result.content);
-  } catch {
-    throw new AiGatewayError("AI response was not valid JSON");
-  }
-
-  const validated = opts.schema.safeParse(parsed);
-  if (!validated.success) {
-    throw new AiGatewayError("AI response did not match the expected schema");
-  }
-
-  return validated.data;
 }

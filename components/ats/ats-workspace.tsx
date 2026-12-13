@@ -22,8 +22,6 @@ import {
 type Props = {
   entitlements: Entitlements;
   initialHistory: HistoryItem[];
-  initialJd: string;
-  initialJdLabel: string | null;
 };
 
 type Step = "resume" | "job" | "report";
@@ -33,9 +31,9 @@ type SavedReport = { scanId: string; aiReport: AtsAiReport; precheck: AtsPrechec
 // never marks a report as out of date.
 const keyOf = (resume: string, jd: string) => `${resume.toLowerCase().replace(/\s+/g, " ").trim()}\u0000${jd.toLowerCase().replace(/\s+/g, " ").trim()}`;
 
-export function AtsWorkspace({ entitlements, initialHistory, initialJd, initialJdLabel }: Props) {
+export function AtsWorkspace({ entitlements, initialHistory }: Props) {
   const [resumeText, setResumeText] = useState("");
-  const [jdText, setJdText] = useState(initialJd);
+  const [jdText, setJdText] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
   const [parsing, setParsing] = useState(false);
   const [scanning, setScanning] = useState(false);
@@ -285,7 +283,6 @@ export function AtsWorkspace({ entitlements, initialHistory, initialJd, initialJ
             className={step === "job" ? "" : "hidden lg:flex"}
             value={jdText}
             onChange={setJdText}
-            prefilledFrom={initialJdLabel && jdText === initialJd ? initialJdLabel : null}
             textareaRef={jdRef}
           />
           <ScanBar {...bar} className="hidden lg:flex" />

@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
-import { AlertTriangle, Eye, FileText, Info, Palette, RefreshCw, Target, X } from "lucide-react";
+import { AlertTriangle, Eye, FileText, Info, Lock, Palette, RefreshCw, Target, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScoreRing } from "@/components/ats/score-ring";
@@ -15,7 +15,8 @@ import { ScorePanel } from "@/components/builder/score-panel";
 import { fixSymbols, unsupportedCharacters } from "@/lib/builder/charset";
 import { scoreResume } from "@/lib/builder/score";
 import { hasOwnContent, SAMPLE_RESUME } from "@/lib/builder/sample";
-import { DEFAULT_TEMPLATE_ID, defaultDesign, getTemplate } from "@/lib/builder/templates";
+import { canDownloadTemplate, PRO_PRICE } from "@/lib/billing/limits";
+import { defaultDesign, getTemplate } from "@/lib/builder/templates";
 import type { ResumeData, ResumeDesign } from "@/lib/builder/types";
 import { cn } from "@/lib/utils";
 
@@ -31,10 +32,10 @@ type Props = {
   initialTemplateId: string;
   initialDesign: ResumeDesign;
   isPro: boolean;
+  /** The one template a free student has already downloaded. */
+  freeTemplateId: string | null;
   /** Nothing saved yet — contact and education came from the student's profile. */
   prefilled?: boolean;
-  /** The saved template needs Pro and the pass ended; this is the template that was swapped out. */
-  lockedTemplate?: string | null;
 };
 type SaveState = "idle" | "saving" | "saved" | "error";
 type Tab = "content" | "design" | "score";
@@ -45,14 +46,15 @@ const TABS: { id: Tab; label: string; icon: typeof FileText }[] = [
   { id: "score", label: "ATS score", icon: Target },
 ];
 
-export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign, isPro, prefilled = false, lockedTemplate = null }: Props) {
+export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign, isPro, freeTemplateId, prefilled = false }: Props) {
+  const [freeTemplate, setFreeTemplate] = useState(freeTemplateId);
   const [data, setData] = useState(initialData);
   const [templateId, setTemplateId] = useState(initialTemplateId);
   const [design, setDesign] = useState(initialDesign);
   const [jd, setJd] = useState("");
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<"prefilled" | "locked" | null>(lockedTemplate ? "locked" : prefilled ? "prefilled" : null);
+  const [showPrefilled, setShowPrefilled] = useState(prefilled);
   const [tab, setTab] = useState<Tab>("content");
   // Phones show the preview as its own screen; desktop always shows it beside the editor.
   const [showPreview, setShowPreview] = useState(false);
@@ -74,14 +76,6 @@ export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign
       });
       // A newer save has started since; its result is the one that matters.
       if (mine !== seq.current) return;
-      if (res.status === 402) {
-        pending.current = null;
-        toast.error("That template is part of Pro — switched back to LaTeX Classic.");
-        setTemplateId(DEFAULT_TEMPLATE_ID);
-        setDesign((d) => ({ ...defaultDesign(DEFAULT_TEMPLATE_ID), order: d.order, hidden: d.hidden }));
-        setSaveState("idle");
-        return;
-      }
       if (res.ok) {
         if (pending.current === payload) pending.current = null;
         setSaveError(null);
@@ -140,11 +134,24 @@ export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign
     setData((d) => update(structuredClone(d)));
   }
 
-  function pickTemplate(id: string) {
-    if (!getTemplate(id).free && !isPro) {
-      toast.info("That template is on Pro — see Billing to unlock every template.");
-      return;
+  /** Checks with the server before a download; the first one picks the free template. */
+  async function allowDownload() {
+    if (isPro) return true;
+    const res = await fetch("/api/v1/builder/download", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId }),
+    }).catch(() => null);
+    if (!res?.ok) {
+      const body = await res?.json().catch(() => ({}));
+      toast.error(body?.error ?? "Couldn't download. Please try again.");
+      return false;
     }
+    setFreeTemplate(templateId);
+    return true;
+  }
+
+  function pickTemplate(id: string) {
     setTemplateId(id);
     // New look, same content and same section order.
     setDesign((d) => ({ ...defaultDesign(id), order: d.order, hidden: d.hidden }));
@@ -212,26 +219,26 @@ export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign
         </p>
       )}
 
-      {notice && (
+      {showPrefilled && (
         <div className="flex items-start gap-2 rounded-lg border bg-muted/50 px-3 py-2 text-sm">
           <Info className="mt-0.5 size-4 shrink-0 text-primary" />
-          <p className="flex-1">
-            {notice === "locked" ? (
-              <>
-                Your Pro pass has ended, so this resume now uses the free <strong>LaTeX Classic</strong> look. Your content is untouched.{" "}
-                <Link href="/dashboard/billing" className="font-medium underline">
-                  Get Pro back
-                </Link>{" "}
-                to use your {getTemplate(lockedTemplate ?? "").name} template again.
-              </>
-            ) : (
-              <>We filled in your name, contact and college from your profile. Add your skills and projects to finish.</>
-            )}
-          </p>
-          <button type="button" aria-label="Dismiss" onClick={() => setNotice(null)} className="rounded p-0.5 text-muted-foreground hover:text-foreground">
+          <p className="flex-1">We filled in your name, contact and college from your profile. Add your skills and projects to finish.</p>
+          <button type="button" aria-label="Dismiss" onClick={() => setShowPrefilled(false)} className="rounded p-0.5 text-muted-foreground hover:text-foreground">
             <X className="size-4" />
           </button>
         </div>
+      )}
+
+      {!isPro && (
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-primary/30 bg-accent px-3 py-2 text-sm text-accent-foreground">
+          <Lock className="size-4 shrink-0" aria-hidden />
+          {freeTemplate
+            ? `Free plan: your resume is ${getTemplate(freeTemplate).name}. You can preview every template.`
+            : "Free plan: preview every template. The first one you download becomes your free resume."}
+          <Link href="/dashboard/billing" className="font-semibold underline">
+            Pro downloads all for {PRO_PRICE}
+          </Link>
+        </p>
       )}
 
       {badChars.length > 0 && (
@@ -278,7 +285,7 @@ export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign
               onOpenPreview={() => setShowPreview(true)}
               templateId={templateId}
               design={design}
-              isPro={isPro}
+              freeTemplateId={isPro ? null : freeTemplate}
               onTemplate={pickTemplate}
               onDesign={setDesign}
               onReset={() => setDesign((d) => ({ ...defaultDesign(templateId), order: d.order, hidden: d.hidden }))}
@@ -289,7 +296,17 @@ export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign
 
         {/* ── Preview ────────────────────────────────────────────── */}
         <div className={cn("min-w-0 lg:sticky lg:top-4", !showPreview && "hidden lg:block")}>
-          <PdfPreview data={data} templateId={templateId} design={design} exact={exact} onExact={setExact} pages={own ? pages : 1} sample={!own}>
+          <PdfPreview
+            data={data}
+            templateId={templateId}
+            design={design}
+            exact={exact}
+            onExact={setExact}
+            pages={own ? pages : 1}
+            sample={!own}
+            locked={!canDownloadTemplate(templateId, freeTemplate, isPro)}
+            allowDownload={allowDownload}
+          >
             <div className="max-h-[78vh] overflow-auto rounded-lg border bg-muted p-2 sm:p-3 lg:max-h-[calc(100vh-9rem)]">
               <div className="overflow-hidden rounded shadow-md">
                 <ResumeHtml data={previewData} templateId={templateId} design={design} onPages={setPages} pageGuides />

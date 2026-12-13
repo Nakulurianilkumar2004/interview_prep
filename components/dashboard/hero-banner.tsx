@@ -1,97 +1,59 @@
-import { Briefcase, Leaf, Play, Target, Trophy, TrendingUp } from "lucide-react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
-function FloatTile({
-  className,
-  delay,
-  children,
+const IST = "Asia/Kolkata";
+
+function greeting(now: Date): string {
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: IST }).format(now));
+  return hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+}
+
+export function HeroBanner({
+  name,
+  streak,
+  problemHref,
+  now = new Date(),
 }: {
-  className: string;
-  delay: string;
-  children: React.ReactNode;
+  name?: string | null;
+  streak: number;
+  problemHref: string;
+  now?: Date;
 }) {
-  return (
-    <div
-      className={`animate-float absolute grid size-12 place-items-center rounded-2xl bg-white/85 shadow-lg shadow-indigo-900/10 ring-1 ring-white/60 backdrop-blur dark:bg-white/10 dark:ring-white/10 ${className}`}
-      style={{ animationDelay: delay }}
-    >
-      {children}
-    </div>
-  );
-}
+  const date = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: IST }).format(now);
 
-// A drawn scene (laptop plus floating tool icons) — pure SVG/CSS so it scales
-// crisply, follows the theme, and needs no image files.
-function HeroIllustration() {
   return (
-    <div className="relative hidden h-full min-h-[200px] w-[44%] shrink-0 md:block" aria-hidden>
-      <div className="absolute right-6 top-4 size-40 rounded-full bg-sky-300/30 blur-2xl dark:bg-sky-400/15" />
-      <div className="absolute bottom-0 left-10 size-48 rounded-full bg-violet-300/40 blur-2xl dark:bg-violet-400/15" />
-
-      <svg viewBox="0 0 280 190" className="absolute bottom-0 right-8 h-[88%] w-auto drop-shadow-xl">
-        <defs>
-          <linearGradient id="hero-screen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6d5df6" />
-            <stop offset="100%" stopColor="#3b2fc9" />
-          </linearGradient>
-        </defs>
-        {/* screen */}
-        <rect x="44" y="12" width="192" height="122" rx="14" fill="#2a2370" />
-        <rect x="52" y="20" width="176" height="106" rx="8" fill="url(#hero-screen)" />
-        {/* UI on the screen */}
-        <rect x="62" y="32" width="64" height="8" rx="4" fill="#fff" opacity="0.9" />
-        <rect x="62" y="46" width="96" height="6" rx="3" fill="#fff" opacity="0.45" />
-        <rect x="62" y="58" width="80" height="6" rx="3" fill="#fff" opacity="0.3" />
-        <rect x="62" y="82" width="46" height="30" rx="8" fill="#fff" opacity="0.18" />
-        <rect x="114" y="82" width="46" height="30" rx="8" fill="#fff" opacity="0.18" />
-        <circle cx="198" cy="64" r="20" fill="#fff" opacity="0.16" />
-        <path d="M189 64l6 6 12-13" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="170" y="94" width="48" height="18" rx="9" fill="#fff" opacity="0.9" />
-        <rect x="178" y="100" width="32" height="6" rx="3" fill="#6d5df6" />
-        {/* base */}
-        <path d="M18 142h244l-12 16a10 10 0 0 1-8 4H38a10 10 0 0 1-8-4z" fill="#cfd0f7" />
-        <rect x="112" y="142" width="56" height="7" rx="3.5" fill="#a9abea" />
+    <section className="relative overflow-hidden rounded-2xl bg-[#1e1b4b] p-6 text-white sm:p-8 dark:ring-1 dark:ring-white/10">
+      <svg aria-hidden viewBox="0 0 260 260" className="pointer-events-none absolute -right-12 -top-12 size-64 text-indigo-400/30 sm:-right-6 sm:-top-8 sm:size-72">
+        {[56, 92, 128].map((r) => (
+          <circle key={r} cx="130" cy="130" r={r} fill="none" stroke="currentColor" />
+        ))}
       </svg>
-
-      <FloatTile className="left-[6%] top-[10%]" delay="0s">
-        <Briefcase className="size-6 text-blue-600 dark:text-blue-300" />
-      </FloatTile>
-      <FloatTile className="right-[30%] top-[2%]" delay="0.8s">
-        <TrendingUp className="size-6 text-indigo-600 dark:text-indigo-300" />
-      </FloatTile>
-      <FloatTile className="right-[2%] top-[10%]" delay="1.6s">
-        <Target className="size-6 text-rose-500 dark:text-rose-300" />
-      </FloatTile>
-      <FloatTile className="left-[0%] top-[52%]" delay="1.2s">
-        <Trophy className="size-6 text-amber-500 dark:text-amber-300" />
-      </FloatTile>
-      <FloatTile className="right-[0%] top-[56%]" delay="0.4s">
-        <Leaf className="size-6 text-emerald-500 dark:text-emerald-300" />
-      </FloatTile>
-    </div>
-  );
-}
-
-export function HeroBanner({ name }: { name?: string | null }) {
-  return (
-    <section className="relative flex min-h-[220px] items-stretch overflow-hidden rounded-3xl border bg-gradient-to-br from-indigo-100 via-violet-50 to-sky-100 p-8 shadow-sm dark:from-indigo-950/70 dark:via-violet-950/40 dark:to-sky-950/50">
-      <div className="relative z-10 flex flex-1 flex-col justify-center gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {name ? `Welcome back, ${name}!` : "Welcome back!"}
-          </h1>
-          <p className="mt-2 max-w-md text-base text-muted-foreground">
-            Pick up where you left off and take the next step in your career journey.
-          </p>
-        </div>
-        <div>
-          <Button size="lg" className="h-11 gap-2 rounded-xl px-5 text-sm shadow-md shadow-primary/30" render={<a href="#tools" />}>
-            <Play className="size-4 fill-current" /> Explore Tools <ArrowRight className="size-4" />
-          </Button>
+      <div className="relative">
+        <p className="text-sm font-medium text-indigo-200">{date}</p>
+        <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight break-words sm:text-4xl">
+          {greeting(now)}
+          {name ? `, ${name}` : ""}
+        </h1>
+        <p className="mt-3 max-w-lg leading-relaxed text-indigo-100/90">
+          {streak > 0
+            ? `You're on a ${streak}-day streak. Solve one more problem today to keep it going.`
+            : "Your streak starts today. Solve one problem, scan your resume, and you're already ahead of yesterday."}
+        </p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href={problemHref}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#1e1b4b] outline-none transition-colors hover:bg-indigo-50 focus-visible:ring-3 focus-visible:ring-indigo-300"
+          >
+            Solve today&apos;s problem <ArrowRight className="size-4" aria-hidden />
+          </Link>
+          <a
+            href="#tools"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-indigo-400/60 px-5 text-sm font-semibold text-indigo-100 outline-none transition-colors hover:bg-white/10 focus-visible:ring-3 focus-visible:ring-indigo-300"
+          >
+            Explore all tools
+          </a>
         </div>
       </div>
-      <HeroIllustration />
     </section>
   );
 }

@@ -1,31 +1,29 @@
 import { auth } from "@/lib/auth";
-import { isPro } from "@/lib/billing/entitlements";
+import { getEntitlements } from "@/lib/billing/entitlements";
 import { getResumeDocument } from "@/services/builder.service";
 import { BuilderWorkspace } from "@/components/builder/builder-workspace";
+import { PageHeader } from "@/components/dashboard/page-header";
 
 export const metadata = { title: "Resume Builder" };
 
 export default async function BuilderPage() {
   const session = await auth();
   const userId = session!.user!.id;
-  const [doc, pro] = await Promise.all([getResumeDocument(userId), isPro(userId)]);
+  const [doc, plan] = await Promise.all([getResumeDocument(userId), getEntitlements(userId)]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">ATS Resume Builder</h1>
-        <p className="text-sm text-muted-foreground">
+    <div className="space-y-6">
+      <PageHeader title="ATS Resume Builder">
           Pick a LaTeX-style template, tailor it to the role you are interviewing for, and watch your ATS
           score climb past 70. Single-column PDFs with real, selectable text — generated in your browser.
-        </p>
-      </div>
+      </PageHeader>
       <BuilderWorkspace
         initialData={doc.data}
         initialTemplateId={doc.templateId}
         initialDesign={doc.design}
-        isPro={pro}
+        isPro={plan.isPro}
+        freeTemplateId={plan.freeTemplateId}
         prefilled={doc.prefilled}
-        lockedTemplate={doc.lockedTemplate}
       />
     </div>
   );

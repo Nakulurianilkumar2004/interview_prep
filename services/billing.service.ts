@@ -11,7 +11,7 @@ export async function listActivePlans() {
 
 export async function createCheckoutOrder(userId: string, planSlug: string) {
   const [plan] = await db.select().from(plans).where(eq(plans.slug, planSlug)).limit(1);
-  if (!plan) throw new Error("Plan not found");
+  if (!plan || !plan.isActive) throw new Error("Plan not found");
   if (plan.priceInPaise <= 0) throw new Error("This plan does not require checkout");
 
   const razorpay = getRazorpayClient();
@@ -45,7 +45,9 @@ export async function createCheckoutOrder(userId: string, planSlug: string) {
  * entitlement upsert only sees rows the claim actually returned.
  *
  * Stacking: an active pass is extended (GREATEST(expiry, now()) + duration)
- * and credits are added on top; an expired pass restarts from now.
+ * and credits are added on top; an expired pass restarts from now with fresh
+ * credits. A pass also uses up the free welcome scan, so it gives exactly the
+ * number of scans it advertises.
  */
 export async function grantPassForOrder(razorpayOrderId: string, razorpayPaymentId?: string) {
   const result = await db.execute(sql`
@@ -56,16 +58,20 @@ export async function grantPassForOrder(razorpayOrderId: string, razorpayPayment
       WHERE razorpay_order_id = ${razorpayOrderId} AND status = 'CREATED'
       RETURNING user_id, plan_id
     ), pass AS (
-      SELECT c.user_id, p.duration_days, p.scan_credits
+      SELECT c.user_id, p.duration_days, p.scan_credits, p.interview_credits
       FROM claimed c JOIN plans p ON p.id = c.plan_id
     )
-    INSERT INTO user_entitlements (user_id, pro_expires_at, scan_credits_remaining)
-    SELECT user_id, now() + make_interval(days => duration_days), scan_credits FROM pass
+    INSERT INTO user_entitlements
+      (user_id, pro_expires_at, scan_credits_remaining, interview_credits_remaining, welcome_scan_used)
+    SELECT user_id, now() + make_interval(days => duration_days), scan_credits, interview_credits, true FROM pass
     ON CONFLICT (user_id) DO UPDATE SET
       pro_expires_at = GREATEST(COALESCE(user_entitlements.pro_expires_at, now()), now())
                        + (EXCLUDED.pro_expires_at - now()),
-      scan_credits_remaining = user_entitlements.scan_credits_remaining
-                               + EXCLUDED.scan_credits_remaining,
+      scan_credits_remaining = EXCLUDED.scan_credits_remaining
+        + CASE WHEN user_entitlements.pro_expires_at > now() THEN user_entitlements.scan_credits_remaining ELSE 0 END,
+      interview_credits_remaining = EXCLUDED.interview_credits_remaining
+        + CASE WHEN user_entitlements.pro_expires_at > now() THEN user_entitlements.interview_credits_remaining ELSE 0 END,
+      welcome_scan_used = true,
       updated_at = now()
     RETURNING user_id
   `);

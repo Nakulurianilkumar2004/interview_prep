@@ -15,6 +15,7 @@ export async function seedBilling() {
         priceInPaise: sql`excluded.price_in_paise`,
         durationDays: sql`excluded.duration_days`,
         scanCredits: sql`excluded.scan_credits`,
+        interviewCredits: sql`excluded.interview_credits`,
       },
     });
   console.log(`Seeded ${PASSES.length} passes`);

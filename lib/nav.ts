@@ -1,13 +1,12 @@
 import {
   LayoutDashboard,
   ScanSearch,
-  Briefcase,
-  KanbanSquare,
-  ListChecks,
   Code2,
   FileText,
-  Wrench,
-  UserRound,
+  Mic,
+  Calculator,
+  Building2,
+  CircleUser,
   CreditCard,
   type LucideIcon,
 } from "lucide-react";
@@ -19,6 +18,8 @@ export type NavItem = {
   icon: LucideIcon;
   /** Shown on the dashboard home as a module card. */
   card: boolean;
+  /** Sidebar group. */
+  section?: "account";
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -37,27 +38,6 @@ export const NAV_ITEMS: NavItem[] = [
     card: true,
   },
   {
-    title: "Job Feed",
-    description: "Fresher and intern roles synced every 12 hours from four sources.",
-    href: "/dashboard/jobs",
-    icon: Briefcase,
-    card: true,
-  },
-  {
-    title: "Application Tracker",
-    description: "Drag-and-drop kanban from Saved to Offer.",
-    href: "/dashboard/tracker",
-    icon: KanbanSquare,
-    card: true,
-  },
-  {
-    title: "Quiz Arena",
-    description: "Timed 20-minute OA practice across five placement tracks.",
-    href: "/dashboard/quizzes",
-    icon: ListChecks,
-    card: true,
-  },
-  {
     title: "DSA Practice",
     description: "Solve in the built-in editor against test cases, with a spaced-repetition revision queue.",
     href: "/dashboard/dsa",
@@ -72,18 +52,33 @@ export const NAV_ITEMS: NavItem[] = [
     card: true,
   },
   {
-    title: "Career Toolkit",
-    description: "Cold email, referral and HR answer templates plus a CGPA checker.",
-    href: "/dashboard/toolkit",
-    icon: Wrench,
+    title: "Mock Interview",
+    description: "Practise interviews aloud and get scored feedback on each answer.",
+    href: "/dashboard/interview",
+    icon: Mic,
     card: true,
   },
   {
-    title: "Portfolio",
-    description: "Your public proof-of-prep page to share on LinkedIn.",
-    href: "/dashboard/settings",
-    icon: UserRound,
+    title: "Aptitude Tests",
+    description: "Timed quantitative, reasoning and verbal practice with explanations.",
+    href: "/dashboard/aptitude",
+    icon: Calculator,
     card: true,
+  },
+  {
+    title: "Company Prep",
+    description: "Rounds, coding practice and interviews for TCS, Infosys, Zoho and more.",
+    href: "/dashboard/companies",
+    icon: Building2,
+    card: true,
+  },
+  {
+    title: "My profile",
+    description: "Your details and password.",
+    href: "/dashboard/profile",
+    icon: CircleUser,
+    card: false,
+    section: "account",
   },
   {
     title: "Billing",
@@ -91,5 +86,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/dashboard/billing",
     icon: CreditCard,
     card: false,
+    section: "account",
   },
 ];

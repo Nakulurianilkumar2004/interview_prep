@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { usePDF } from "@react-pdf/renderer";
-import { Download, Loader2 } from "lucide-react";
+import { Download, Loader2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ResumePdf } from "@/components/builder/resume-pdf";
 import type { ResumeData, ResumeDesign } from "@/lib/builder/types";
@@ -18,8 +19,13 @@ export default function PdfPreview({
   onExact,
   pages,
   sample,
+  locked,
+  allowDownload,
   children,
 }: {
+  /** A free student is previewing a template they cannot download. */
+  locked: boolean;
+  allowDownload: () => Promise<boolean>;
   onExact: (v: boolean) => void;
   /** Pages the content currently runs to (from the quick view). */
   pages: number;
@@ -40,12 +46,28 @@ export default function PdfPreview({
     return () => clearTimeout(t);
   }, [data, templateId, design, update]);
 
+  const [checking, setChecking] = useState(false);
+  // The real PDF can be saved straight from the browser's viewer, so a locked
+  // template only gets the quick view.
+  const showExact = exact && !locked;
+
+  async function download() {
+    setChecking(true);
+    const ok = await allowDownload();
+    setChecking(false);
+    if (!ok || !instance.url) return;
+    const link = document.createElement("a");
+    link.href = instance.url;
+    link.download = fileName;
+    link.click();
+  }
+
   const fileName = `${(data.contact.name || "resume").trim().replace(/\s+/g, "_")}_Resume.pdf`;
 
   return (
     <div className="flex h-full flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="radiogroup" aria-label="Preview type" className="inline-flex rounded-lg bg-muted p-[3px] text-sm">
+        <div role="radiogroup" aria-label="Preview type" className={`inline-flex rounded-lg bg-muted p-[3px] text-sm ${locked ? "invisible" : ""}`}>
           {([false, true] as const).map((v) => (
             <button
               key={String(v)}
@@ -59,13 +81,16 @@ export default function PdfPreview({
             </button>
           ))}
         </div>
-        <Button
-          size="sm"
-          disabled={!instance.url || instance.loading}
-          render={<a href={instance.url ?? "#"} download={fileName} />}
-        >
-          {instance.loading ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Download PDF
-        </Button>
+        {locked ? (
+          <Button size="sm" render={<Link href="/dashboard/billing" />}>
+            <Lock className="size-4" /> Upgrade to download
+          </Button>
+        ) : (
+          // Sample content is not worth spending the one free template on.
+          <Button size="sm" disabled={!instance.url || instance.loading || checking || sample} onClick={() => void download()}>
+            {instance.loading || checking ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />} Download PDF
+          </Button>
+        )}
       </div>
       <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
         <span>
@@ -81,7 +106,7 @@ export default function PdfPreview({
           {pages > 1 ? `${pages} pages — trim to fit one` : "Fits one page"}
         </span>
       </div>
-      {!exact ? (
+      {!showExact ? (
         children
       ) : instance.url ? (
         <iframe

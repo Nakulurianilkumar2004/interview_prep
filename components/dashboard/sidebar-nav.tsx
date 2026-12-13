@@ -2,65 +2,79 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Menu, Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { NAV_ITEMS } from "@/lib/nav";
 
 function isActive(pathname: string, href: string): boolean {
   return href === "/dashboard" ? pathname === href : pathname.startsWith(href);
 }
 
-export function SidebarNav() {
+const GROUPS = [
+  { title: "Workspace", items: NAV_ITEMS.filter((i) => i.section !== "account") },
+  { title: "Account", items: NAV_ITEMS.filter((i) => i.section === "account") },
+];
+
+export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="flex flex-col gap-1">
-      {NAV_ITEMS.map((item) => {
-        const active = isActive(pathname, item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            className={`relative flex items-center gap-3.5 rounded-xl px-4 py-3 text-[0.95rem] outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 ${
-              active
-                ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:absolute before:left-0 before:top-1/2 before:h-7 before:w-1 before:-translate-y-1/2 before:rounded-r-full before:bg-primary"
-                : "font-medium text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground"
-            }`}
-          >
-            <item.icon className="size-5 shrink-0" aria-hidden />
-            {item.title}
-          </Link>
-        );
-      })}
+    <nav aria-label="Main" className="space-y-5">
+      {GROUPS.map((group) => (
+        <div key={group.title} className="space-y-1">
+          <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{group.title}</p>
+          {group.items.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 ${
+                  active
+                    ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
+                    : "font-medium text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground"
+                }`}
+              >
+                <item.icon className="size-[18px] shrink-0" aria-hidden />
+                {item.title}
+              </Link>
+            );
+          })}
+        </div>
+      ))}
     </nav>
   );
 }
 
-export function MobileNav() {
-  const pathname = usePathname();
+/** The sidebar as a slide-in drawer on small screens. */
+export function MobileNav({ brand, footer }: { brand: ReactNode; footer: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" size="icon" aria-label="Open menu" />}>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button variant="outline" size="icon-lg" aria-label="Open menu" />}>
         <Menu className="size-4" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-60">
-        {NAV_ITEMS.map((item) => (
-          <DropdownMenuItem
-            key={item.href}
-            render={<Link href={item.href} />}
-            className={isActive(pathname, item.href) ? "font-semibold text-primary" : undefined}
-          >
-            <item.icon className="size-4" aria-hidden />
-            {item.title}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+      </DialogTrigger>
+      <DialogContent className="top-0 left-0 flex h-dvh max-h-dvh w-72 max-w-[85vw] translate-x-0 translate-y-0 flex-col gap-5 rounded-none border-y-0 border-l-0 bg-sidebar p-4">
+        <DialogTitle className="sr-only">Menu</DialogTitle>
+        {/* Closes the drawer when the logo or the upgrade link is followed. */}
+        <div onClick={() => setOpen(false)} className="pr-8">
+          {brand}
+        </div>
+        <SidebarNav onNavigate={() => setOpen(false)} />
+        <div className="mt-auto space-y-3">
+          <Button variant="ghost" className="w-full justify-start gap-3" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+            <Sun className="size-4 dark:hidden" />
+            <Moon className="hidden size-4 dark:block" />
+            Toggle dark mode
+          </Button>
+          <div onClick={() => setOpen(false)}>{footer}</div>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }

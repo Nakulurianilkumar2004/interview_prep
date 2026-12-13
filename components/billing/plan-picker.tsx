@@ -3,10 +3,8 @@
 import Script from "next/script";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Check } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PRO_FEATURES } from "@/lib/billing/passes";
+import { PlanCard, planButton } from "@/components/billing/plan-card";
 import { SITE } from "@/lib/site";
 
 export type PassPlan = {
@@ -17,6 +15,7 @@ export type PassPlan = {
   currency: string;
   durationDays: number;
   scanCredits: number;
+  interviewCredits: number;
 };
 
 declare global {
@@ -69,7 +68,7 @@ export function PlanPicker({ plans, isPro }: { plans: PassPlan[]; isPro: boolean
             setLoadingSlug(null);
             return;
           }
-          toast.success("Pass activated — scan credits added");
+          toast.success("Pro is active");
           window.location.reload();
         },
         modal: { ondismiss: () => setLoadingSlug(null) },
@@ -89,56 +88,29 @@ export function PlanPicker({ plans, isPro }: { plans: PassPlan[]; isPro: boolean
   return (
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {plans.map((plan) => {
-          const best = plan.durationDays >= 90;
-          const perDay = (plan.priceInPaise / 100 / plan.durationDays).toFixed(1);
-          return (
-            <Card key={plan.id} className={best ? "border-primary" : undefined}>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>{plan.name}</CardTitle>
-                  {best && <Badge>Best value</Badge>}
-                </div>
-                <CardDescription>
-                  <span className="text-3xl font-bold text-foreground">
-                    ₹{(plan.priceInPaise / 100).toFixed(0)}
-                  </span>{" "}
-                  · one-time · ₹{perDay}/day
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <ul className="space-y-1.5 text-sm">
-                  {[
-                    `${plan.durationDays} days of Pro access`,
-                    `${plan.scanCredits} AI ATS scans`,
-                    "Unlimited quizzes + full explanations",
-                    "All 15 resume templates",
-                    "Full HR & referral template pack",
-                  ].map((line) => (
-                    <li key={line} className="flex items-center gap-2">
-                      <Check className="size-4 text-success" /> {line}
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  className="w-full"
-                  onClick={() => handleBuy(plan)}
-                  disabled={loadingSlug !== null}
-                >
-                  {loadingSlug === plan.slug
-                    ? "Starting checkout..."
-                    : isPro
-                      ? `Extend +${plan.durationDays} days`
-                      : "Buy pass"}
-                </Button>
-              </CardContent>
-            </Card>
-          );
-        })}
+      <div className="grid max-w-md gap-5 pt-2">
+        {plans.map((plan) => (
+          <PlanCard
+            key={plan.id}
+            name={plan.name}
+            price={`₹${(plan.priceInPaise / 100).toFixed(0)}`}
+            note={`one-time · ₹${(plan.priceInPaise / 100 / plan.durationDays).toFixed(1)}/day`}
+            features={[`${plan.durationDays} days of Pro access`, ...PRO_FEATURES]}
+          >
+            <button
+              type="button"
+              className={`${planButton} bg-primary text-primary-foreground`}
+              onClick={() => handleBuy(plan)}
+              disabled={loadingSlug !== null}
+            >
+              {loadingSlug === plan.slug ? "Starting checkout..." : isPro ? `Extend +${plan.durationDays} days` : "Buy pass"}
+            </button>
+          </PlanCard>
+        ))}
       </div>
       <p className="text-xs text-muted-foreground">
-        No auto-renewal. Buying while a pass is active stacks the days and scans on top.
+        No auto-renewal. After 30 days, buy again to continue. Buying while a pass is active adds days, scans and
+        interviews on top.
       </p>
     </>
   );

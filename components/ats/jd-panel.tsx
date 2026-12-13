@@ -1,7 +1,7 @@
 "use client";
 
 import { type RefObject } from "react";
-import { ClipboardPaste, Link2, Trash2 } from "lucide-react";
+import { ClipboardPaste, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -12,13 +12,11 @@ export const MIN_CHARS = 50;
 export function JdPanel({
   value,
   onChange,
-  prefilledFrom,
   textareaRef,
   className,
 }: {
   value: string;
   onChange: (v: string) => void;
-  prefilledFrom: string | null;
   textareaRef: RefObject<HTMLTextAreaElement | null>;
   className?: string;
 }) {
@@ -58,13 +56,6 @@ export function JdPanel({
             )}
           </div>
         </div>
-
-        {prefilledFrom && (
-          <p className="flex items-center gap-1.5 rounded-lg bg-primary/5 px-3 py-2 text-xs text-primary">
-            <Link2 className="size-3.5 shrink-0" />
-            <span className="min-w-0 truncate">Pre-filled from {prefilledFrom}</span>
-          </p>
-        )}
 
         <div className="space-y-1.5">
           <label htmlFor="jd-text" className="sr-only">

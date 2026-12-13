@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Check, Eye, EyeOff, Lock, RotateCcw } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -34,7 +33,8 @@ type Props = {
   onOpenPreview: () => void;
   templateId: string;
   design: ResumeDesign;
-  isPro: boolean;
+  /** The free student's one downloadable template; others show a lock. */
+  freeTemplateId: string | null;
   onTemplate: (id: string) => void;
   onDesign: (next: ResumeDesign) => void;
   onReset: () => void;
@@ -75,10 +75,9 @@ function Segmented<T extends string>({
   );
 }
 
-const FREE_COUNT = RESUME_TEMPLATES.filter((t) => t.free).length;
 const ROLE_ITEMS = [{ value: "custom", label: "Custom order" }, ...ROLE_PRESETS.map((r) => ({ value: r.id, label: r.label }))];
 
-export function DesignPanel({ data, sample, onOpenPreview, templateId, design, isPro, onTemplate, onDesign, onReset }: Props) {
+export function DesignPanel({ data, sample, onOpenPreview, templateId, design, freeTemplateId, onTemplate, onDesign, onReset }: Props) {
   const role = matchRolePreset(design.order);
   const set = (patch: Partial<ResumeDesign>) => onDesign({ ...design, ...patch });
 
@@ -115,12 +114,12 @@ export function DesignPanel({ data, sample, onOpenPreview, templateId, design, i
             <h3 className="text-sm font-semibold">Template</h3>
             <p className="text-xs text-muted-foreground">{sample ? "Shown with sample content — " : "Shown with your content — "}every one is single-column and ATS-safe.</p>
           </div>
-          {!isPro && <Badge variant="outline">{FREE_COUNT} free · {RESUME_TEMPLATES.length - FREE_COUNT} Pro</Badge>}
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4">
           {RESUME_TEMPLATES.map((t) => {
             const active = t.id === templateId;
-            const locked = !t.free && !isPro;
+            // Null for Pro, and for a free student who has not downloaded yet.
+            const locked = freeTemplateId !== null && freeTemplateId !== t.id;
             return (
               <button
                 key={t.id}

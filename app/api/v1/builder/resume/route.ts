@@ -4,11 +4,7 @@ import { MAX_BODY_BYTES } from "@/lib/builder/limits";
 import { checkBuilderSaveLimit } from "@/lib/ratelimit";
 import { rateLimited } from "@/lib/dsa/route-helpers";
 import { saveResumeSchema } from "@/validators/builder";
-import {
-  getResumeDocument,
-  saveResumeDocument,
-  TemplateLockedError,
-} from "@/services/builder.service";
+import { getResumeDocument, saveResumeDocument } from "@/services/builder.service";
 
 export async function GET() {
   const session = await auth();
@@ -46,9 +42,6 @@ export async function PUT(request: Request) {
     await saveResumeDocument(session.user.id, parsed.data);
     return NextResponse.json({ ok: true, savedAt: new Date().toISOString() });
   } catch (err) {
-    if (err instanceof TemplateLockedError) {
-      return NextResponse.json({ error: err.message, code: "TEMPLATE_LOCKED" }, { status: 402 });
-    }
     console.error("Saving resume failed:", err);
     return NextResponse.json({ error: "Could not save your resume. Please try again." }, { status: 500 });
   }

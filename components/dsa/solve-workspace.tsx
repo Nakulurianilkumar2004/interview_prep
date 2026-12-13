@@ -32,7 +32,17 @@ import { outputsMatch } from "@/lib/dsa/grading";
 import { LANGUAGES, LANGUAGE_IDS, type LanguageId } from "@/lib/dsa/languages";
 import { DSA_BADGE_INFO, type DsaBadgeType } from "@/components/dsa/badge-info";
 
-const Editor = dynamic(() => import("@monaco-editor/react"), {
+// Pinned: Monaco 0.54 and 0.55 log "Canceled: Canceled" on every tap or key press
+// in Safari and on iPhone (their clipboard workaround). Re-test there before upgrading.
+const MONACO_CDN = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs";
+
+async function loadEditor() {
+  const mod = await import("@monaco-editor/react");
+  mod.loader.config({ paths: { vs: MONACO_CDN } });
+  return mod.default;
+}
+
+const Editor = dynamic(loadEditor, {
   ssr: false,
   loading: () => (
     <div className="grid h-full place-items-center text-sm text-muted-foreground">Loading editor...</div>

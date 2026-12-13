@@ -82,13 +82,14 @@ export const plans = pgTable("plans", {
   priceInPaise: integer("price_in_paise").notNull(),
   durationDays: integer("duration_days").notNull(),
   scanCredits: integer("scan_credits").notNull(),
+  interviewCredits: integer("interview_credits").notNull().default(0),
   currency: varchar("currency", { length: 10 }).notNull().default("INR"),
   isActive: boolean("is_active").notNull().default(true),
 });
 
 // One aggregate row per user. Pro = pro_expires_at > now() (lazy expiry, no
-// cron). Credits are spendable only while Pro is active; the balance is kept
-// (frozen) after expiry and becomes spendable again when a new pass stacks.
+// cron). Credits are spendable only while Pro is active, and whatever is left
+// lapses when the pass ends.
 export const userEntitlements = pgTable("user_entitlements", {
   userId: uuid("user_id")
     .primaryKey()
@@ -96,6 +97,9 @@ export const userEntitlements = pgTable("user_entitlements", {
   proExpiresAt: timestamp("pro_expires_at", { withTimezone: true }),
   scanCreditsRemaining: integer("scan_credits_remaining").notNull().default(0),
   welcomeScanUsed: boolean("welcome_scan_used").notNull().default(false),
+  interviewCreditsRemaining: integer("interview_credits_remaining").notNull().default(0),
+  freeTestUsed: boolean("free_test_used").notNull().default(false),
+  freeTemplateId: varchar("free_template_id", { length: 50 }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
@@ -441,6 +445,54 @@ export const resumeDocuments = pgTable("resume_documents", {
 });
 
 // ─────────────────────────────────────────────────────────────────────────
+// Mock interview — one row per session. Audio is never stored.
+// ─────────────────────────────────────────────────────────────────────────
+
+export const interviewSessions = pgTable(
+  "interview_sessions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    type: varchar("type", { length: 20 }).notNull(),
+    role: varchar("role", { length: 50 }).notNull(),
+    difficulty: varchar("difficulty", { length: 20 }).notNull(),
+    turns: jsonb("turns").$type<{ question: string; answer: string | null; followUp: boolean }[]>().notNull(),
+    // How many turns have been answered; also guards against double submits.
+    answered: integer("answered").notNull().default(0),
+    report: jsonb("report").$type<Record<string, unknown>>(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("interview_sessions_user_idx").on(t.userId, t.createdAt)],
+);
+
+// ─────────────────────────────────────────────────────────────────────────
+// Aptitude tests — one row per attempt. The questions are stored so a review
+// still matches after the question bank changes.
+// ─────────────────────────────────────────────────────────────────────────
+
+export const aptitudeAttempts = pgTable(
+  "aptitude_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 20 }).notNull(),
+    questions: jsonb("questions").$type<
+      { section: "quant" | "reasoning" | "verbal" | "cs"; topic: string; text: string; options: string[]; answer: number; explanation: string }[]
+    >().notNull(),
+    answers: jsonb("answers").$type<(number | null)[]>(),
+    score: integer("score"),
+    total: integer("total").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+  },
+  (t) => [index("aptitude_attempts_user_idx").on(t.userId, t.createdAt)],
+);
+
+// ─────────────────────────────────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────────────────────────────────
 
@@ -462,3 +514,4 @@ export type DsaBadge = typeof dsaBadges.$inferSelect;
 export type JobPosting = typeof jobPostings.$inferSelect;
 export type JobApplication = typeof jobApplications.$inferSelect;
 export type ResumeDocument = typeof resumeDocuments.$inferSelect;
+export type InterviewSession = typeof interviewSessions.$inferSelect;

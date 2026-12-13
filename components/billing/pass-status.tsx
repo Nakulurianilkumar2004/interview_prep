@@ -1,43 +1,34 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import type { Entitlements } from "@/lib/billing/entitlements";
 
 export function PassStatus({ entitlements }: { entitlements: Entitlements }) {
+  const { isPro, proDaysLeft, interviewCreditsRemaining, scanCreditsRemaining, proExpiresAt, welcomeScanAvailable } = entitlements;
   return (
-    <Card>
-      <CardContent className="flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
-        <div>
-          <Badge variant={entitlements.isPro ? "success" : "secondary"}>
-            {entitlements.isPro ? "Pro active" : "Free plan"}
-          </Badge>
-        </div>
-        {entitlements.isPro ? (
-          <>
-            <Stat label="Days left" value={entitlements.proDaysLeft} />
-            <Stat label="AI scans left" value={entitlements.scanCreditsRemaining} />
-            {entitlements.proExpiresAt && (
-              <p className="text-xs text-muted-foreground">
-                Expires {entitlements.proExpiresAt.toLocaleDateString("en-IN")}
-              </p>
-            )}
-          </>
-        ) : (
-          <p className="text-sm text-muted-foreground">
-            {entitlements.welcomeScanAvailable
-              ? "Your 1 free welcome ATS scan is available."
-              : "Your welcome scan is used. A pass unlocks more AI scans."}
-          </p>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div>
-      <p className="text-2xl font-semibold tabular-nums">{value}</p>
-      <p className="text-xs text-muted-foreground">{label}</p>
-    </div>
+    <section className="flex flex-col gap-5 rounded-2xl bg-[#1e1b4b] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7 dark:ring-1 dark:ring-white/10">
+      <div>
+        <p className="text-xs font-semibold tracking-wider text-indigo-200 uppercase">Your plan</p>
+        <p className="mt-2 font-heading text-2xl font-bold">{isPro ? "Pro" : "Free"}</p>
+        <p className="mt-1 text-sm text-indigo-100/90">
+          {isPro
+            ? proExpiresAt && `Active until ${proExpiresAt.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}`
+            : welcomeScanAvailable
+              ? "Your free ATS scan is available."
+              : "Upgrade to open the full DSA sheet, mock interviews and every test."}
+        </p>
+      </div>
+      {isPro && (
+        <dl className="flex gap-8">
+          {[
+            ["Days left", proDaysLeft],
+            ["AI scans left", scanCreditsRemaining],
+            ["Interviews left", interviewCreditsRemaining],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dd className="font-heading text-3xl font-bold tabular-nums">{value}</dd>
+              <dt className="text-xs text-indigo-200">{label}</dt>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
   );
 }

@@ -9,6 +9,7 @@ import {
   Circle,
   Code2,
   Flame,
+  Lock,
   NotebookPen,
   Play,
   RefreshCw,
@@ -46,6 +47,8 @@ type Problem = {
   id: string;
   slug: string;
   solvable: boolean;
+  /** Needs Pro. */
+  locked: boolean;
   hasAccepted: boolean;
   title: string;
   pattern: string;
@@ -195,7 +198,8 @@ export function DsaSheet({ problems: initial, stats, dueRevisions, badges }: Pro
     [problems],
   );
 
-  const nextUp = problems.find((p) => p.solvable && p.status === "NOT_STARTED");
+  const nextUp = problems.find((p) => p.solvable && !p.locked && p.status === "NOT_STARTED");
+  const lockedCount = problems.filter((p) => p.locked).length;
 
   const filtered = problems.filter((p) => {
     if (pattern !== "all" && p.pattern !== pattern) return false;
@@ -357,6 +361,18 @@ export function DsaSheet({ problems: initial, stats, dueRevisions, badges }: Pro
           </CardContent>
         </Card>
       </section>
+
+      {lockedCount > 0 && (
+        <div className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-accent p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2 text-sm text-accent-foreground">
+            <Lock className="mt-0.5 size-4 shrink-0" aria-hidden />
+            Free plan: {problems.length - lockedCount} problems are open. Pro unlocks the other {lockedCount}.
+          </p>
+          <Button size="sm" render={<Link href="/dashboard/billing" />}>
+            Upgrade to Pro
+          </Button>
+        </div>
+      )}
 
       {/* ── Up next + revision queue ─────────────────────────────── */}
       {(nextUp || due.length > 0) && (
@@ -605,7 +621,11 @@ export function DsaSheet({ problems: initial, stats, dueRevisions, badges }: Pro
                           >
                             <NotebookPen className="size-4" />
                           </Button>
-                          {p.solvable ? (
+                          {p.locked ? (
+                            <Button size="sm" variant="outline" render={<Link href="/dashboard/billing" />}>
+                              <Lock className="size-3.5" /> Pro
+                            </Button>
+                          ) : p.solvable ? (
                             <Button
                               size="sm"
                               variant={p.status === "SOLVED" ? "outline" : "default"}

@@ -8,7 +8,7 @@ export function GoogleButton() {
     <Button
       type="button"
       variant="outline"
-      className="w-full"
+      className="h-11 w-full rounded-xl"
       onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
     >
       <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true">

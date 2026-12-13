@@ -39,7 +39,7 @@ async function findOrCreateGoogleUser(
   return existing.id;
 }
 
-export const { handlers, auth, signIn, signOut } = NextAuth({
+export const { handlers, auth, signIn, signOut, unstable_update } = NextAuth({
   ...authConfig,
   providers: [
     ...authConfig.providers,

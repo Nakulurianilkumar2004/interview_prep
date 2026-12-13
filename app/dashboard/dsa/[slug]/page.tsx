@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getNeighbours, getProblemForSolve } from "@/services/dsa-judge.service";
 import { SolveWorkspace } from "@/components/dsa/solve-workspace";
+import { ProblemLocked } from "@/components/dsa/problem-locked";
+import { isPro } from "@/lib/billing/entitlements";
+import { canOpenProblem } from "@/lib/billing/limits";
 
 export async function generateMetadata({ params }: PageProps<"/dashboard/dsa/[slug]">) {
   const { slug } = await params;
@@ -15,8 +18,10 @@ export async function generateMetadata({ params }: PageProps<"/dashboard/dsa/[sl
 export default async function SolvePage({ params }: PageProps<"/dashboard/dsa/[slug]">) {
   const { slug } = await params;
   const session = await auth();
-  const [data, nav] = await Promise.all([getProblemForSolve(session!.user!.id, slug), getNeighbours(slug)]);
+  const userId = session!.user!.id;
+  const [data, nav, pro] = await Promise.all([getProblemForSolve(userId, slug), getNeighbours(slug), isPro(userId)]);
   if (!data) notFound();
+  if (!canOpenProblem(slug, pro)) return <ProblemLocked title={data.problem.title} />;
 
   const { problem } = data;
   return (

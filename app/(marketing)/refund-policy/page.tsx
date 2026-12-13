@@ -21,14 +21,14 @@ export default function RefundPolicyPage() {
           </li>
           <li>
             <strong>Unused pass, requested within 7 days:</strong> if you have not used any AI scan
-            credit from the pass, you can request a full refund within 7 days of purchase.
+            or mock interview from the pass, you can request a full refund within 7 days of purchase.
           </li>
         </ul>
       </section>
       <section>
         <h2>When we cannot refund</h2>
         <ul>
-          <li>Once any AI scan credit from the pass has been used, or after 7 days.</li>
+          <li>Once any AI scan or mock interview from the pass has been used, or after 7 days.</li>
           <li>For passes that have expired, or for dissatisfaction with an AI report&apos;s content.</li>
           <li>Where an account was suspended for breaching our Terms.</li>
         </ul>

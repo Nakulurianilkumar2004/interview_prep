@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, Search } from "lucide-react";
+import { Code2, FileText, Search } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav";
 import { MODULE_TONES, TONES } from "@/lib/dashboard/tones";
 
@@ -18,7 +18,12 @@ type Result = {
 
 const TOOLS = NAV_ITEMS.filter((i) => i.href !== "/dashboard");
 
-export function GlobalSearch() {
+type Props = {
+  problems: { slug: string; title: string; pattern: string | null }[];
+  templates: string[];
+};
+
+export function GlobalSearch({ problems, templates }: Props) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -66,21 +71,35 @@ export function GlobalSearch() {
         iconColor: tone.icon,
       };
     });
-    // Anything typed can also be searched for in the job feed.
+    // Problems and templates only appear once something is typed.
     if (q) {
-      const tone = TONES.green;
-      matches.push({
-        key: "jobs-search",
-        title: `Search jobs for “${query.trim()}”`,
-        detail: "Look through the synced fresher and intern roles",
-        href: `/dashboard/jobs?q=${encodeURIComponent(query.trim())}`,
-        icon: Briefcase,
-        tile: tone.tile,
-        iconColor: tone.icon,
-      });
+      for (const p of problems) {
+        if (!p.title.toLowerCase().includes(q)) continue;
+        matches.push({
+          key: `problem-${p.slug}`,
+          title: p.title,
+          detail: p.pattern ? `DSA problem · ${p.pattern}` : "DSA problem",
+          href: `/dashboard/dsa/${p.slug}`,
+          icon: Code2,
+          tile: TONES.green.tile,
+          iconColor: TONES.green.icon,
+        });
+      }
+      for (const name of templates) {
+        if (!name.toLowerCase().includes(q)) continue;
+        matches.push({
+          key: `template-${name}`,
+          title: name,
+          detail: "Resume template",
+          href: "/dashboard/builder",
+          icon: FileText,
+          tile: TONES.rose.tile,
+          iconColor: TONES.rose.icon,
+        });
+      }
     }
     return matches.slice(0, 7);
-  }, [query]);
+  }, [query, problems, templates]);
 
   function go(result: Result | undefined) {
     if (!result) return;
@@ -108,8 +127,8 @@ export function GlobalSearch() {
   }
 
   return (
-    <div ref={boxRef} className="relative w-full max-w-xl">
-      <div className="flex h-11 items-center gap-3 rounded-2xl border bg-card px-4 shadow-sm transition-shadow focus-within:ring-3 focus-within:ring-ring/30">
+    <div ref={boxRef} className="relative min-w-0 flex-1 sm:max-w-lg">
+      <div className="flex h-10 items-center gap-2 rounded-xl border bg-background px-3 sm:h-11 sm:gap-3 sm:px-4 transition-shadow focus-within:ring-3 focus-within:ring-ring/30">
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <input
           ref={inputRef}
@@ -121,8 +140,8 @@ export function GlobalSearch() {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="Search tools, jobs, or resources..."
-          aria-label="Search tools and jobs"
+          placeholder="Search tools, problems, templates..."
+          aria-label="Search tools, problems and templates"
           role="combobox"
           aria-expanded={open}
           aria-controls="global-search-results"
@@ -137,7 +156,7 @@ export function GlobalSearch() {
         <ul
           id="global-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border bg-popover p-1.5 text-popover-foreground shadow-xl"
+          className="fixed inset-x-3 top-[4.5rem] sm:absolute sm:inset-x-0 sm:top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border bg-popover p-1.5 text-popover-foreground shadow-xl"
         >
           {results.map((r, i) => (
             <li key={r.key} role="option" aria-selected={i === active}>

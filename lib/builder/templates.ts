@@ -50,7 +50,7 @@ export type ResumeTemplate = {
   /** Short flavour line shown under the name in the gallery. */
   tag: string;
   description: string;
-  /** Free users can only use templates with free: true. */
+  /** Unused while every template can be previewed; see lib/billing/limits.ts. */
   free: boolean;
   font: FontId;
   accent: string;
@@ -80,6 +80,7 @@ export type ResumeTemplate = {
   /** Section order this template starts with (defaults to the General role preset). */
   defaultOrder?: SectionKey[];
 };
+
 
 export const RESUME_TEMPLATES: ResumeTemplate[] = [
   {

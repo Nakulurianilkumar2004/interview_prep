@@ -24,8 +24,11 @@ export const authConfig = {
       const isDashboard = request.nextUrl.pathname.startsWith("/dashboard");
       return isDashboard ? Boolean(auth?.user) : true;
     },
-    jwt({ token, user }) {
+    jwt({ token, user, trigger, session }) {
       if (user) token.userId = user.id;
+      // Sent after the student renames themselves on the profile page.
+      const renamed = trigger === "update" ? session?.user?.name : undefined;
+      if (typeof renamed === "string") token.name = renamed.slice(0, 100);
       return token;
     },
     session({ session, token }) {

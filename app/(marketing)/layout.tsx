@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { Logo, SiteHeader } from "@/components/marketing/site-header";
 import { SITE } from "@/lib/site";
 
 const FOOTER_LINKS = [
@@ -13,35 +13,24 @@ const FOOTER_LINKS = [
 
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <Link href="/" className="font-semibold">
-            {SITE.name}
-          </Link>
-          <nav className="flex items-center gap-1 sm:gap-3">
-            <Link href="/pricing" className="px-2 text-sm text-muted-foreground hover:text-foreground">
-              Pricing
-            </Link>
-            <Button size="sm" render={<Link href="/login" />}>
-              Sign in
-            </Button>
-          </nav>
-        </div>
-      </header>
-
+    <div className="brand flex min-h-full flex-1 flex-col">
+      <SiteHeader />
       <div className="flex-1">{children}</div>
-
-      <footer className="border-t">
-        <div className="mx-auto max-w-5xl space-y-3 px-4 py-8 text-sm text-muted-foreground">
-          <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
-            {FOOTER_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-foreground">
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          <p>
+      <footer className="border-t bg-card">
+        <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-8 text-sm text-muted-foreground sm:px-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="text-foreground">
+              <Logo />
+            </div>
+            <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer">
+              {FOOTER_LINKS.map((l) => (
+                <Link key={l.href} href={l.href} className="hover:text-foreground">
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          <p className="text-xs">
             © {new Date().getFullYear()} {SITE.legalName}. All rights reserved.
           </p>
         </div>

@@ -18,13 +18,11 @@ export function NotificationBell({ notices }: { notices: Notice[] }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Reminders${notices.length ? ` (${notices.length})` : ""}`}
-        className="relative grid size-10 place-items-center rounded-xl text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="relative grid size-10 place-items-center rounded-xl border bg-card text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <Bell className="size-5" aria-hidden />
         {notices.length > 0 && (
-          <span className="absolute right-1 top-1 grid size-4.5 place-items-center rounded-full bg-rose-500 text-[10px] font-semibold text-white ring-2 ring-background">
-            {notices.length}
-          </span>
+          <span aria-hidden className="absolute top-2 right-2.5 size-2 rounded-full bg-rose-500 ring-2 ring-card" />
         )}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-80">

@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Content you provide:</strong> resume text extracted from PDFs you upload or
-            paste, job descriptions, resume-builder entries, notes, quiz answers and DSA progress.
+            paste, job descriptions, resume-builder entries, notes, interview answers, aptitude test results, DSA progress and the profile details you add (such as phone and college).
           </li>
           <li>
             <strong>Payments:</strong> payments are processed by Razorpay. We store order and
@@ -46,18 +46,28 @@ export default function PrivacyPage() {
         <h2>AI processing</h2>
         <p>
           When you request an AI deep report, the resume text and job description are sent to our
-          AI provider (OpenRouter and the model it routes to) to generate the report. We do not
-          use your resume to advertise to you or sell it. The free local pre-check runs on our
+          AI provider (Google, through the Gemini API) to generate the report. Under Google’s
+          terms for its free service, Google may use this content to improve its products, and
+          human reviewers may read it. We do not use your resume to advertise to you or sell it. The free local pre-check runs on our
           servers without any AI provider.
+        </p>
+      </section>
+      <section>
+        <h2>Mock interview</h2>
+        <p>
+          If you upload a resume for an interview, we remove email addresses, links, phone numbers and
+          your account name, send the rest to Google to write the questions, and do not store the file.
+          We save your interview questions, the text of your answers and your report. Your answers are
+          sent to Google in the same way as described above. If you speak your answers, your browser
+          turns speech into text and may send the audio to the browser maker to do so. We never receive
+          or store your audio.
         </p>
       </section>
       <section>
         <h2>Sharing</h2>
         <p>
           We share data only with service providers needed to run the Service (hosting, database,
-          Google sign-in, Razorpay, OpenRouter, email) and where required by law. If you enable your
-          public portfolio, the details you choose to show are visible to anyone with the link. Your
-          resume is only offered for download if you separately switch that on.
+          Google sign-in, Razorpay, Google Gemini, email) and where required by law.
         </p>
       </section>
       <section>

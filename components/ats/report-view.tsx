@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { PRO_PRICE } from "@/lib/billing/limits";
 import {
   AlertTriangle,
   Check,
@@ -367,7 +368,7 @@ function DeepCta({ access, hasJd, outOfCredits, onRunDeep }: ReportViewProps) {
         </div>
         {none ? (
           <Button className="w-full" render={<Link href="/dashboard/billing" />}>
-            <Zap /> Get a Pro pass from ₹79
+            <Zap /> Get Pro for {PRO_PRICE}
           </Button>
         ) : (
           <Button className="w-full" onClick={onRunDeep}>

@@ -7,9 +7,13 @@ export type Entitlements = {
   proExpiresAt: Date | null;
   /** Whole days of Pro access left (ceil), 0 when not Pro. */
   proDaysLeft: number;
-  /** Reported as 0 while the pass is expired (balance is frozen, not lost). */
+  /** Both balances read 0 once the pass has expired. */
   scanCreditsRemaining: number;
+  interviewCreditsRemaining: number;
   welcomeScanAvailable: boolean;
+  freeTestAvailable: boolean;
+  /** The one resume template a free user has downloaded, if any. */
+  freeTemplateId: string | null;
 };
 
 const FREE_DEFAULTS: Entitlements = {
@@ -17,7 +21,10 @@ const FREE_DEFAULTS: Entitlements = {
   proExpiresAt: null,
   proDaysLeft: 0,
   scanCreditsRemaining: 0,
+  interviewCreditsRemaining: 0,
   welcomeScanAvailable: true,
+  freeTestAvailable: true,
+  freeTemplateId: null,
 };
 
 // Pro = pro_expires_at in the future, checked lazily at read time — no cron
@@ -42,7 +49,10 @@ export async function getEntitlements(userId: string): Promise<Entitlements> {
       ? Math.max(1, Math.round((row.proExpiresAt!.getTime() - now) / (24 * 60 * 60 * 1000)))
       : 0,
     scanCreditsRemaining: isPro ? row.scanCreditsRemaining : 0,
+    interviewCreditsRemaining: isPro ? row.interviewCreditsRemaining : 0,
     welcomeScanAvailable: !row.welcomeScanUsed,
+    freeTestAvailable: !row.freeTestUsed,
+    freeTemplateId: row.freeTemplateId,
   };
 }
 

@@ -43,7 +43,7 @@ export function buildNotices(s: NoticeInput): Notice[] {
     notices.push({
       id: "pass-expiring",
       title: `Your Pro pass ends in ${s.proDaysLeft} day${s.proDaysLeft === 1 ? "" : "s"}`,
-      detail: "Buy another pass to keep Pro — days and scans stack.",
+      detail: "After it ends, buy again to keep Pro.",
       href: "/dashboard/billing",
       tone: "orange",
     });
