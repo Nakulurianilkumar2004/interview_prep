@@ -45,7 +45,7 @@ export default async function CompanyPage({ params }: PageProps<"/dashboard/comp
 
   return (
     <div className="space-y-6">
-      <PageHeader title={`${pack.name} prep`}>{pack.summary}</PageHeader>
+      <PageHeader eyebrow="Company prep" title={`${pack.name} prep`}>{pack.summary}</PageHeader>
       <FreeTestNotice userId={session!.user!.id} />
 
       <dl className="grid grid-cols-3 gap-3">

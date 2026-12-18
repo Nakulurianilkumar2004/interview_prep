@@ -13,7 +13,7 @@ export default async function BuilderPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="ATS Resume Builder">
+      <PageHeader plain eyebrow="Career development" title="ATS Resume Builder">
           Pick a LaTeX-style template, tailor it to the role you are interviewing for, and watch your ATS
           score climb past 70. Single-column PDFs with real, selectable text — generated in your browser.
       </PageHeader>

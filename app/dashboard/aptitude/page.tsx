@@ -30,7 +30,7 @@ export default async function AptitudePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Aptitude Tests">
+      <PageHeader eyebrow="Practice" title="Aptitude Tests">
         {TOPICS.length} topics across {SECTION_IDS.length} sections: fresh number and reasoning questions every time, plus {WRITTEN_COUNT} written
         ones. Timed at one minute a question, with explanations.
       </PageHeader>

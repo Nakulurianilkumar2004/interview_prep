@@ -173,20 +173,20 @@ export function InterviewRoom({ id, turns: initialTurns, answered: initialAnswer
       </div>
 
       <aside className="space-y-4">
-        <section className="rounded-2xl bg-[#1e1b4b] p-5 text-white dark:ring-1 dark:ring-white/10" aria-label="Progress">
-          <p className="text-xs font-semibold tracking-wider text-indigo-200 uppercase">Progress</p>
+        <section className="rounded-2xl bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] p-5 text-white dark:ring-1 dark:ring-white/10" aria-label="Progress">
+          <p className="text-xs font-semibold tracking-wider text-violet-200 uppercase">Progress</p>
           <p className="mt-2 font-heading text-2xl font-bold tabular-nums">
             {index} of {turns.length}
           </p>
           <div className="mt-3 flex gap-1" aria-hidden>
             {turns.map((t, i) => (
-              <span key={i} className={`h-1.5 flex-1 rounded-full ${i < index ? "bg-white" : i === index ? "bg-indigo-300" : "bg-indigo-400/25"}`} />
+              <span key={i} className={`h-1.5 flex-1 rounded-full ${i < index ? "bg-white" : i === index ? "bg-violet-300" : "bg-violet-400/25"}`} />
             ))}
           </div>
           {hasAnswer && (
             <button
               type="button"
-              className="mt-5 w-full rounded-xl border border-indigo-400/60 py-2.5 text-sm font-semibold text-indigo-100 outline-none hover:bg-white/10 focus-visible:ring-3 focus-visible:ring-indigo-300 disabled:opacity-50"
+              className="mt-5 w-full rounded-xl border border-violet-400/60 py-2.5 text-sm font-semibold text-violet-100 outline-none hover:bg-white/10 focus-visible:ring-3 focus-visible:ring-violet-300 disabled:opacity-50"
               onClick={finish}
               disabled={busy}
             >

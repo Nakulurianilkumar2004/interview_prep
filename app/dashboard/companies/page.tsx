@@ -14,7 +14,7 @@ export default async function CompaniesPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Company Prep">
+      <PageHeader eyebrow="Career development" title="Company Prep">
         {COMPANY_IDS.length} companies. Each has its hiring rounds, {MOCKS_PER_COMPANY} mock tests, coding problems, interview questions and a
         resume-based mock interview.
       </PageHeader>

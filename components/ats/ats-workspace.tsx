@@ -325,7 +325,7 @@ export function AtsWorkspace({ entitlements, initialHistory }: Props) {
       </div>
 
       {/* Phone: the next action is always one thumb-tap away. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 pb-3 lg:hidden">
         <ScanBar {...bar} className="mx-auto max-w-xl" />
       </div>
     </div>

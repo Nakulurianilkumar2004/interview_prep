@@ -27,22 +27,22 @@ const scoreTone = (score: number): Tone => (score >= 7 ? "green" : score >= 4 ? 
 export function InterviewReportView({ report, turns }: { report: InterviewReport; turns: Turn[] }) {
   return (
     <div className="space-y-5">
-      <section className="flex flex-col items-start gap-5 rounded-2xl bg-[#1e1b4b] p-5 text-white sm:flex-row sm:items-center sm:p-7 dark:ring-1 dark:ring-white/10">
+      <section className="flex flex-col items-start gap-5 rounded-2xl bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] p-5 text-white sm:flex-row sm:items-center sm:p-7 dark:ring-1 dark:ring-white/10">
         <div
           className="grid size-28 shrink-0 place-items-center rounded-full"
-          style={{ background: `conic-gradient(#a5b4fc ${report.overallScore * 3.6}deg, rgb(129 140 248 / 0.25) 0)` }}
+          style={{ background: `conic-gradient(#c4b5fd ${report.overallScore * 3.6}deg, rgb(167 139 250 / 0.25) 0)` }}
         >
-          <div className="grid size-22 place-items-center rounded-full bg-[#1e1b4b]">
+          <div className="grid size-22 place-items-center rounded-full bg-[#2f1d80]">
             <p className="text-center">
               <span className="block font-heading text-3xl font-bold tabular-nums">{report.overallScore}</span>
-              <span className="text-xs text-indigo-200">out of 100</span>
+              <span className="text-xs text-violet-200">out of 100</span>
             </p>
           </div>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold tracking-wider text-indigo-200 uppercase">Your result</p>
-          <p className="mt-2 leading-relaxed text-indigo-50">{report.summary}</p>
-          <Link href="/dashboard/interview" className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#1e1b4b] hover:bg-indigo-50">
+          <p className="text-xs font-semibold tracking-wider text-violet-200 uppercase">Your result</p>
+          <p className="mt-2 leading-relaxed text-violet-50">{report.summary}</p>
+          <Link href="/dashboard/interview" className="mt-4 inline-flex h-10 items-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-[#261a72] hover:bg-violet-50">
             Practise again <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>

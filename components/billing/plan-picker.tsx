@@ -72,7 +72,7 @@ export function PlanPicker({ plans, isPro }: { plans: PassPlan[]; isPro: boolean
           window.location.reload();
         },
         modal: { ondismiss: () => setLoadingSlug(null) },
-        theme: { color: "#0f172a" },
+        theme: { color: "#4a2bb0" },
       });
       razorpay.on("payment.failed", () => {
         toast.error("Payment failed — you were not charged. Please try again.");

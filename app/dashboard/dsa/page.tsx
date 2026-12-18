@@ -21,7 +21,7 @@ export default async function DsaPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="DSA Practice">
+      <PageHeader eyebrow="Practice" title="DSA Practice">
           Placement problems grouped by pattern and tagged with the companies that ask them. Solve each one
           in the built-in editor in JavaScript or Python, then queue it for spaced revision.
       </PageHeader>
