@@ -2,6 +2,8 @@
 // file only. Limits are the free-tier numbers from the AI Studio "Rate limit"
 // page on 2026-12-13; Google changes them without notice, and the router reacts
 // to the real 429s, so these are for planning rather than enforcement.
+// Gemini 3.7 and 2.5 Flash were added on 2026-12-20; their limits are assumed
+// to match the other Flash models and have not been checked in AI Studio.
 
 export type ModelSpec = {
   id: string;
@@ -12,16 +14,18 @@ export type ModelSpec = {
 
 export const MODELS = {
   flash38: { id: "gemini-3.8-flash", rpm: 5, tpm: 250_000, rpd: 20 },
+  flash37: { id: "gemini-3.7-flash", rpm: 5, tpm: 250_000, rpd: 20 },
   flash36: { id: "gemini-3.6-flash", rpm: 5, tpm: 250_000, rpd: 20 },
   hydrogen4: { id: "gemini-4-hydrogen", rpm: 5, tpm: 250_000, rpd: 20 },
   flash3: { id: "gemini-3-flash-preview", rpm: 5, tpm: 250_000, rpd: 20 },
+  flash25: { id: "gemini-2.5-flash", rpm: 5, tpm: 250_000, rpd: 20 },
   lite35: { id: "gemini-3.5-flash-lite", rpm: 15, tpm: 250_000, rpd: 500 },
   lite31: { id: "gemini-3.1-flash-lite", rpm: 15, tpm: 250_000, rpd: 500 },
   gemma26: { id: "gemma-4-26b-a4b-it", rpm: 30, tpm: 16_000, rpd: 14_400 },
   gemma31: { id: "gemma-4-31b-it", rpm: 30, tpm: 16_000, rpd: 14_400 },
 } satisfies Record<string, ModelSpec>;
 
-const { flash38, flash36, hydrogen4, flash3, lite35, lite31, gemma26, gemma31 } = MODELS;
+const { flash38, flash37, flash36, hydrogen4, flash3, flash25, lite35, lite31, gemma26, gemma31 } = MODELS;
 
 /**
  * The order models are tried in, per kind of work.
@@ -34,8 +38,8 @@ const { flash38, flash36, hydrogen4, flash3, lite35, lite31, gemma26, gemma31 } 
  * on the paid tier, and gave comparable results on the same prompts.
  */
 export const CHAINS = {
-  fast: [lite31, lite35, gemma26, gemma31, flash3, hydrogen4, flash36, flash38],
-  quality: [lite31, lite35, flash3, hydrogen4, flash38, flash36, gemma31, gemma26],
+  fast: [lite31, lite35, flash25, flash3, gemma26, gemma31, hydrogen4, flash37, flash38, flash36],
+  quality: [lite31, lite35, flash25, flash3, flash37, hydrogen4, flash38, gemma26, gemma31, flash36],
 } satisfies Record<string, ModelSpec[]>;
 
 export type AiTask = keyof typeof CHAINS;
