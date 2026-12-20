@@ -2,12 +2,12 @@
 // written out so Tailwind can see them.
 export type Tone = "blue" | "green" | "violet" | "amber" | "teal" | "rose" | "indigo" | "orange";
 
-const BRAND = { tile: "bg-[#efeaff] dark:bg-white/10", icon: "text-[#4a2fb8] dark:text-violet-300" };
+const BRAND = { tile: "bg-[#efedfc] dark:bg-white/10", icon: "text-[#4b3cc4] dark:text-violet-300" };
 
 export const TONES: Record<Tone, { tile: string; icon: string }> = {
   blue: { tile: "bg-[#e6efff] dark:bg-white/10", icon: "text-[#2563eb] dark:text-violet-200" },
   green: { tile: "bg-[#e3f6ea] dark:bg-white/10", icon: "text-[#15803d] dark:text-violet-200" },
-  violet: { tile: "bg-[#efeaff] dark:bg-white/10", icon: "text-[#6d4ee8] dark:text-violet-200" },
+  violet: { tile: "bg-[#efedfc] dark:bg-white/10", icon: "text-[#5b4bd6] dark:text-violet-200" },
   amber: BRAND,
   teal: BRAND,
   rose: BRAND,

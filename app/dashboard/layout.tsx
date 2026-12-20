@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Flame, Trophy } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { BrandLogo } from "@/components/dashboard/brand-logo";
 import { GlobalSearch } from "@/components/dashboard/global-search";
@@ -13,7 +12,6 @@ import { RESUME_TEMPLATES } from "@/lib/builder/templates";
 import { buildNotices } from "@/lib/dashboard/notices";
 import { SITE } from "@/lib/site";
 import {
-  getRequestDsaStats,
   getRequestDueRevisions,
   getRequestEntitlements,
   getRequestProblems,
@@ -23,14 +21,13 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   const session = await auth();
   const user = session?.user;
 
-  const [entitlements, due, problems, dsa] = user?.id
+  const [entitlements, due, problems] = user?.id
     ? await Promise.all([
         getRequestEntitlements(user.id),
         getRequestDueRevisions(user.id),
         getRequestProblems(),
-        getRequestDsaStats(user.id),
       ])
-    : [null, [], [], null];
+    : [null, [], []];
 
   const notices = entitlements
     ? buildNotices({
@@ -49,44 +46,23 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       proDaysLeft={entitlements?.proDaysLeft ?? 0}
     />
   );
-  const chips = dsa
-    ? [
-        { icon: Flame, value: `${dsa.currentStreak} day${dsa.currentStreak === 1 ? "" : "s"}`, label: "DSA streak", color: "text-orange-500" },
-        { icon: Trophy, value: `${dsa.solvedCount} solved`, label: "DSA problems", color: "text-amber-500" },
-      ]
-    : [];
-
   return (
     <div className="dashboard flex min-h-full flex-1">
-      <aside className="sticky top-0 hidden h-screen w-66 shrink-0 flex-col gap-6 overflow-y-auto bg-sidebar bg-linear-to-b from-sidebar to-[#322381] px-3 py-5 text-sidebar-foreground lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-66 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-sidebar px-3 py-5 text-sidebar-foreground lg:flex">
         <BrandLogo />
         <div className="relative flex-1">
           <SidebarNav />
         </div>
-        <div className="relative">
-          <svg aria-hidden viewBox="0 0 260 120" preserveAspectRatio="none" className="pointer-events-none absolute -inset-x-3 -top-20 h-28 w-[calc(100%+1.5rem)] text-[#543bc0]/70">
-            <path d="M0 70C60 20 150 110 260 10v110H0z" fill="currentColor" />
-          </svg>
-          <div className="relative">{account}</div>
-        </div>
+        {account}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center gap-2 bg-background px-3 py-3 sm:gap-3 sm:px-8 sm:py-4">
+        <header className="sticky top-0 z-30 flex items-center gap-2 border-b bg-card px-3 py-3 sm:gap-3 sm:px-8 sm:py-4">
           <div className="lg:hidden">
             <MobileNav brand={<BrandLogo />} footer={account} />
           </div>
           <GlobalSearch problems={problems} templates={RESUME_TEMPLATES.map((t) => t.name)} />
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            {chips.map((chip) => (
-              <div key={chip.label} className="hidden h-11 items-center gap-2.5 rounded-xl border bg-card px-3 xl:flex">
-                <chip.icon className={`size-5 ${chip.color}`} aria-hidden />
-                <span className="leading-tight">
-                  <span className="block text-sm font-bold tabular-nums">{chip.value}</span>
-                  <span className="block text-[11px] text-muted-foreground">{chip.label}</span>
-                </span>
-              </div>
-            ))}
             <NotificationBell notices={notices} />
             <div className="hidden sm:block">
               <ThemeToggle />

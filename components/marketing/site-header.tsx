@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-      <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${light ? "bg-white text-[#261a72]" : "bg-primary text-primary-foreground"}`}>
+      <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${light ? "bg-white text-[#111827]" : "bg-primary text-primary-foreground"}`}>
         <GraduationCap className="size-5" aria-hidden />
       </span>
       <span className="font-heading text-sm leading-tight font-semibold sm:text-base">{SITE.name}</span>

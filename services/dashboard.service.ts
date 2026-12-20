@@ -66,13 +66,24 @@ export async function getStartedSteps(userId: string) {
   return { scanned: scan.length > 0, builtResume: resume.length > 0, interviewed: interview.length > 0 };
 }
 
-/** Problem names for the header search. */
-export async function listSearchableProblems() {
-  return db
+const queryProblems = () =>
+  db
     .select({ slug: dsaProblems.slug, title: dsaProblems.title, pattern: dsaProblems.pattern })
     .from(dsaProblems)
     .where(isNotNull(dsaProblems.description))
     .orderBy(asc(dsaProblems.orderIndex));
+
+// The sheet is the same for everyone and rarely changes, so each server
+// instance keeps it for a few minutes.
+const PROBLEMS_TTL_MS = 5 * 60 * 1000;
+let problemsCache: { at: number; rows: Awaited<ReturnType<typeof queryProblems>> } | null = null;
+
+/** Problem names for the header search. */
+export async function listSearchableProblems() {
+  if (problemsCache && Date.now() - problemsCache.at < PROBLEMS_TTL_MS) return problemsCache.rows;
+  const rows = await queryProblems();
+  problemsCache = { at: Date.now(), rows };
+  return rows;
 }
 
 /** DSA stats, shared by the header and the overview within one request. */

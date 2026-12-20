@@ -27,7 +27,7 @@ declare global {
   }
 }
 
-export function PlanPicker({ plans, isPro }: { plans: PassPlan[]; isPro: boolean }) {
+export function PlanPicker({ plans, isPro, paymentsEnabled }: { plans: PassPlan[]; isPro: boolean; paymentsEnabled: boolean }) {
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
 
   async function handleBuy(plan: PassPlan) {
@@ -101,9 +101,9 @@ export function PlanPicker({ plans, isPro }: { plans: PassPlan[]; isPro: boolean
               type="button"
               className={`${planButton} bg-primary text-primary-foreground`}
               onClick={() => handleBuy(plan)}
-              disabled={loadingSlug !== null}
+              disabled={!paymentsEnabled || loadingSlug !== null}
             >
-              {loadingSlug === plan.slug ? "Starting checkout..." : isPro ? `Extend +${plan.durationDays} days` : "Buy pass"}
+              {!paymentsEnabled ? "Coming soon" : loadingSlug === plan.slug ? "Starting checkout..." : isPro ? `Extend +${plan.durationDays} days` : "Buy pass"}
             </button>
           </PlanCard>
         ))}

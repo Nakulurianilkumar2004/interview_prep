@@ -13,6 +13,8 @@ export default async function BillingPage() {
 
   const [plans, entitlements] = await Promise.all([listActivePlans(), getEntitlements(session.user.id)]);
 
+  // Without Razorpay keys the pass is shown but cannot be bought.
+  const paymentsEnabled = Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
   const isTestMode = process.env.RAZORPAY_KEY_ID?.startsWith("rzp_test_");
 
   return (
@@ -29,6 +31,7 @@ export default async function BillingPage() {
       <PassStatus entitlements={entitlements} />
       <PlanPicker
         isPro={entitlements.isPro}
+        paymentsEnabled={paymentsEnabled}
         plans={plans.map((p) => ({
           id: p.id,
           name: p.name,

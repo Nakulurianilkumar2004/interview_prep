@@ -310,24 +310,24 @@ export function SetupForm({
       </div>
 
       <div className="space-y-5">
-        <section className="rounded-2xl bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] p-5 text-white sm:p-6 dark:ring-1 dark:ring-white/10" aria-label="Your interview">
-          <p className="text-xs font-semibold tracking-wider text-violet-200 uppercase">Your interview</p>
+        <section className="rounded-2xl bg-[#1f2a47] p-5 text-white sm:p-6 dark:ring-1 dark:ring-white/10" aria-label="Your interview">
+          <p className="text-xs font-semibold tracking-wider text-slate-300 uppercase">Your interview</p>
           <p className="mt-3 font-heading text-2xl font-bold">{INTERVIEW_ROLES[role]}</p>
-          <ul className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-violet-100">
+          <ul className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-slate-300">
             {[INTERVIEW_TYPES[type], DIFFICULTIES[difficulty], mode === "speak" ? "Spoken answers" : "Typed answers"].map((chip) => (
-              <li key={chip} className="rounded-full bg-violet-500/30 px-3 py-1.5">
+              <li key={chip} className="rounded-full bg-white/10 px-3 py-1.5">
                 {chip}
               </li>
             ))}
           </ul>
-          <dl className="mt-4 space-y-2.5 border-t border-violet-400/30 pt-4 text-sm">
+          <dl className="mt-4 space-y-2.5 border-t border-white/15 pt-4 text-sm">
             {[
               ["Questions", `${MAIN_QUESTIONS} + up to ${MAX_FOLLOW_UPS_PER_INTERVIEW} follow-ups`],
               ["Time per answer", "about 2 min"],
               ["Left on your pass", isPro ? String(left) : "Pro only"],
             ].map(([term, detail]) => (
               <div key={term} className="flex justify-between gap-3">
-                <dt className="text-violet-100/90">{term}</dt>
+                <dt className="text-slate-300">{term}</dt>
                 <dd className="text-right font-semibold">{detail}</dd>
               </div>
             ))}

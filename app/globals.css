@@ -69,41 +69,41 @@
 }
 
 :root {
-  /* Brand: violet on a faintly lavender canvas, white cards. */
-  --background: #f6f5fb;
-  --foreground: #1c1541;
+  /* Brand: indigo on a pale grey canvas, white cards and sidebar. */
+  --background: #f4f5f9;
+  --foreground: #111827;
   --card: oklch(1 0 0);
-  --card-foreground: #1c1541;
+  --card-foreground: #111827;
   --popover: oklch(1 0 0);
-  --popover-foreground: #1c1541;
-  --primary: #6d4ee8;
+  --popover-foreground: #111827;
+  --primary: #5b4bd6;
   --primary-foreground: oklch(0.985 0.005 290);
-  --secondary: #efeaff;
-  --secondary-foreground: oklch(0.32 0.1 290);
-  --muted: #efedf8;
-  --muted-foreground: #5a5676;
-  --accent: #efeaff;
-  --accent-foreground: #4a2fb8;
+  --secondary: #efedfc;
+  --secondary-foreground: #312a78;
+  --muted: #eef0f5;
+  --muted-foreground: #5b6272;
+  --accent: #efedfc;
+  --accent-foreground: #4b3cc4;
   --destructive: oklch(0.577 0.245 27.325);
   --success: oklch(0.577 0.245 148);
   --warning: oklch(0.577 0.245 80);
-  --border: #ece9f5;
-  --input: #e2def0;
-  --ring: #8b6cf6;
+  --border: #e6e8ef;
+  --input: #dfe2ea;
+  --ring: #7c6ee6;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.75rem;
-  --sidebar: #24175f;
-  --sidebar-foreground: oklch(0.98 0.01 290);
-  --sidebar-primary: #8b6cf6;
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(1 0 0 / 10%);
-  --sidebar-accent-foreground: oklch(1 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.75 0.14 295);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #374151;
+  --sidebar-primary: #eeecfb;
+  --sidebar-primary-foreground: #4b3cc4;
+  --sidebar-accent: #f4f5f9;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-border: #e6e8ef;
+  --sidebar-ring: #7c6ee6;
 }
 
 .dark {
@@ -132,9 +132,9 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: #24175f;
+  --sidebar: oklch(0.2 0.032 290);
   --sidebar-foreground: oklch(0.98 0.01 290);
-  --sidebar-primary: #8b6cf6;
+  --sidebar-primary: oklch(0.3 0.06 290);
   --sidebar-primary-foreground: oklch(1 0 0);
   --sidebar-accent: oklch(1 0 0 / 10%);
   --sidebar-accent-foreground: oklch(1 0 0);
@@ -153,19 +153,11 @@
     @apply font-sans;
   }
 }
-/* Product pages use their own type pair. Set on <body> so that menus and the
-   mobile drawer, which render outside the page wrapper, match too. */
-body:has(.dashboard, .brand) {
-  font-family: var(--font-dashboard), ui-sans-serif, system-ui, sans-serif;
-}
-
+/* Product and marketing pages share one typeface. Set on <body> so that menus
+   and the mobile drawer, which render outside the page wrapper, match too. */
+body:has(.dashboard, .brand),
 body:has(.dashboard, .brand) .font-heading {
-  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-}
-
-body:has(.dashboard),
-body:has(.dashboard) .font-heading {
-  font-family: var(--font-workspace), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-dashboard), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Card and button shapes shared with the overview. */
