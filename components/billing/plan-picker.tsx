@@ -31,6 +31,10 @@ export function PlanPicker({ plans, isPro, paymentsEnabled }: { plans: PassPlan[
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
 
   async function handleBuy(plan: PassPlan) {
+    if (!paymentsEnabled) {
+      toast.info("Payments are not open yet. You have not been charged.");
+      return;
+    }
     setLoadingSlug(plan.slug);
     try {
       const res = await fetch("/api/v1/billing/checkout", {
@@ -101,9 +105,9 @@ export function PlanPicker({ plans, isPro, paymentsEnabled }: { plans: PassPlan[
               type="button"
               className={`${planButton} bg-primary text-primary-foreground`}
               onClick={() => handleBuy(plan)}
-              disabled={!paymentsEnabled || loadingSlug !== null}
+              disabled={loadingSlug !== null}
             >
-              {!paymentsEnabled ? "Coming soon" : loadingSlug === plan.slug ? "Starting checkout..." : isPro ? `Extend +${plan.durationDays} days` : "Buy pass"}
+              {loadingSlug === plan.slug ? "Starting checkout..." : isPro ? `Extend +${plan.durationDays} days` : "Buy pass"}
             </button>
           </PlanCard>
         ))}
