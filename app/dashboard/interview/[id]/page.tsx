@@ -22,7 +22,7 @@ export default async function InterviewSessionPage({ params }: { params: Promise
 
   return (
     <div className="space-y-6">
-      <PageHeader title={INTERVIEW_ROLES[interview.role as InterviewRole]} aside={<InterviewSteps current={interview.report ? 3 : 2} />}>
+      <PageHeader plain eyebrow="Mock interview" title={INTERVIEW_ROLES[interview.role as InterviewRole]} aside={<InterviewSteps current={interview.report ? 3 : 2} />}>
         {INTERVIEW_TYPES[interview.type as InterviewType]} ·{" "}
         <Link href="/dashboard/interview" className="font-semibold text-primary hover:underline">
           All interviews

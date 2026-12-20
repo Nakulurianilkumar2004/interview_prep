@@ -17,7 +17,7 @@ export default async function BillingPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Billing">
+      <PageHeader plain eyebrow="Preferences" title="Billing">
         Prepaid passes: pay once by UPI, QR or card. No subscription and no auto-renewal.
         {isTestMode && (
           <p className="mt-1">

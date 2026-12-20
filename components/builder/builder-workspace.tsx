@@ -317,7 +317,7 @@ export function BuilderWorkspace({ initialData, initialTemplateId, initialDesign
       </div>
 
       {/* Phone: switch between editing and the finished PDF. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 px-3 pb-3 lg:hidden">
         <div className="mx-auto grid max-w-xl grid-cols-2 gap-1 rounded-2xl border bg-background/95 p-1 shadow-lg backdrop-blur">
           <button
             type="button"

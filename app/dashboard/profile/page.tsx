@@ -23,7 +23,7 @@ export default async function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="My profile">Your details and password.</PageHeader>
+      <PageHeader eyebrow="Preferences" title="My profile">Your details and password.</PageHeader>
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div className="space-y-5">

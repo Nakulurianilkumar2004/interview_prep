@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 /** The account chip in the header; opens the profile page. */
@@ -20,7 +21,7 @@ export function UserMenu({ name, image }: { name: string; image?: string | null 
         <AvatarImage src={image ?? undefined} alt="" />
         <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">{initials}</AvatarFallback>
       </Avatar>
-      <span className="hidden max-w-36 truncate text-sm font-medium md:block">{name}</span>
+      <ChevronDown className="hidden size-4 md:block" aria-hidden />
     </Link>
   );
 }

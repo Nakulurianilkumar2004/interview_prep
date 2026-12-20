@@ -24,7 +24,7 @@ export type NavItem = {
 
 export const NAV_ITEMS: NavItem[] = [
   {
-    title: "Dashboard",
+    title: "Overview",
     description: "Your prep at a glance.",
     href: "/dashboard",
     icon: LayoutDashboard,

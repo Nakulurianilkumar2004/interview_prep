@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/dashboard/page-header";
 import Link from "next/link";
 import { Mic } from "lucide-react";
 import { auth } from "@/lib/auth";
@@ -24,16 +25,10 @@ export default async function InterviewPage({ searchParams }: PageProps<"/dashbo
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-        <div>
-          <h1 className="font-heading text-3xl font-bold tracking-tight">Mock Interview</h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Questions from your own resume, answered aloud or typed, with scored feedback. Pro ({PRO_PRICE}) includes{" "}
-            {PRO_PASS.interviewCredits} interviews a month.
-          </p>
-        </div>
-        <InterviewSteps current={1} />
-      </div>
+      <PageHeader eyebrow="Career development" title="Mock Interview" aside={<InterviewSteps current={1} />}>
+        Questions from your own resume, answered aloud or typed, with scored feedback. Pro ({PRO_PRICE}) includes{" "}
+        {PRO_PASS.interviewCredits} interviews a month.
+      </PageHeader>
 
       <SetupForm
         key={isCompanyId(company) ? company : "general"}

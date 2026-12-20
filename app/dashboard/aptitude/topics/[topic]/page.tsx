@@ -31,7 +31,7 @@ export default async function TopicPage({ params }: PageProps<"/dashboard/aptitu
       <Link href="/dashboard/aptitude" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> All topics
       </Link>
-      <PageHeader title={topic.name}>{APTITUDE_SECTIONS[topic.section]}</PageHeader>
+      <PageHeader plain eyebrow="Aptitude" title={topic.name}>{APTITUDE_SECTIONS[topic.section]}</PageHeader>
       <FreeTestNotice userId={session!.user!.id} />
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
@@ -71,19 +71,19 @@ export default async function TopicPage({ params }: PageProps<"/dashboard/aptitu
           </section>
         </div>
 
-        <section className="rounded-2xl bg-[#1e1b4b] p-5 text-white">
+        <section className="rounded-2xl bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] p-5 text-white">
           <h2 className="font-heading text-base font-semibold">Practice set</h2>
-          <p className="mt-2 text-sm text-indigo-100/90">
+          <p className="mt-2 text-sm text-violet-100/90">
             {size} questions in {size} minutes.
           </p>
-          <p className="mt-1 text-sm text-indigo-100/90">
+          <p className="mt-1 text-sm text-violet-100/90">
             {mine ? `So far: ${mine.correct} of ${mine.total} correct.` : "You haven't tried this topic yet."}
           </p>
           <div className="mt-4">
             <StartTestButton
               kind={`t-${topic.id}`}
               label="Start practice"
-              className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-indigo-950 disabled:opacity-50"
+              className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-violet-950 disabled:opacity-50"
             />
           </div>
         </section>

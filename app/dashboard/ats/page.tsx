@@ -17,7 +17,7 @@ export default async function AtsPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="ATS Resume Analyzer">
+      <PageHeader eyebrow="Career development" title="ATS Resume Analyzer">
           See how an applicant-tracking system reads your resume. The quick check is free and instant; the AI deep
           report scores you against a specific job and rewrites three bullets — without ever inventing numbers.
       </PageHeader>

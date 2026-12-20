@@ -1,16 +1,18 @@
-// Colour pairs for the soft icon tiles on the dashboard. Full class names are
+// Violet is the product tone; blue, green and orange are the overview accents. Full class names are
 // written out so Tailwind can see them.
 export type Tone = "blue" | "green" | "violet" | "amber" | "teal" | "rose" | "indigo" | "orange";
 
+const BRAND = { tile: "bg-[#efeaff] dark:bg-white/10", icon: "text-[#4a2fb8] dark:text-violet-300" };
+
 export const TONES: Record<Tone, { tile: string; icon: string }> = {
-  blue: { tile: "bg-blue-100 dark:bg-blue-500/15", icon: "text-blue-600 dark:text-blue-300" },
-  green: { tile: "bg-emerald-100 dark:bg-emerald-500/15", icon: "text-emerald-600 dark:text-emerald-300" },
-  violet: { tile: "bg-violet-100 dark:bg-violet-500/15", icon: "text-violet-600 dark:text-violet-300" },
-  amber: { tile: "bg-amber-100 dark:bg-amber-500/15", icon: "text-amber-600 dark:text-amber-300" },
-  teal: { tile: "bg-teal-100 dark:bg-teal-500/15", icon: "text-teal-600 dark:text-teal-300" },
-  rose: { tile: "bg-rose-100 dark:bg-rose-500/15", icon: "text-rose-600 dark:text-rose-300" },
-  indigo: { tile: "bg-indigo-100 dark:bg-indigo-500/15", icon: "text-indigo-600 dark:text-indigo-300" },
-  orange: { tile: "bg-orange-100 dark:bg-orange-500/15", icon: "text-orange-600 dark:text-orange-300" },
+  blue: { tile: "bg-[#e6efff] dark:bg-white/10", icon: "text-[#2563eb] dark:text-violet-200" },
+  green: { tile: "bg-[#e3f6ea] dark:bg-white/10", icon: "text-[#15803d] dark:text-violet-200" },
+  violet: { tile: "bg-[#efeaff] dark:bg-white/10", icon: "text-[#6d4ee8] dark:text-violet-200" },
+  amber: BRAND,
+  teal: BRAND,
+  rose: BRAND,
+  indigo: BRAND,
+  orange: { tile: "bg-[#fff0e4] dark:bg-white/10", icon: "text-[#c2410c] dark:text-violet-200" },
 };
 
 export const MODULE_TONES: Record<string, Tone> = {

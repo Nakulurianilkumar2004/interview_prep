@@ -140,7 +140,7 @@ export function GlobalSearch({ problems, templates }: Props) {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="Search tools, problems, templates..."
+          placeholder="Search..."
           aria-label="Search tools, problems and templates"
           role="combobox"
           aria-expanded={open}
