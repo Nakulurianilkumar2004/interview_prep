@@ -23,8 +23,8 @@ export default async function BillingPage() {
         Prepaid passes: pay once by UPI, QR or card. No subscription and no auto-renewal.
         {isTestMode && (
           <p className="mt-1">
-            Razorpay test mode: use card <code className="rounded bg-muted px-1">4111 1111 1111 1111</code> with any
-            future date and CVV.
+            Razorpay test mode: use UPI ID <code className="rounded bg-muted px-1">success@razorpay</code>, or card{" "}
+            <code className="rounded bg-muted px-1">4100 2800 0000 1007</code> with any future date and CVV.
           </p>
         )}
       </PageHeader>
