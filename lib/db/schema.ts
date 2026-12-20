@@ -146,7 +146,7 @@ export const aiUsage = pgTable("ai_usage", {
   estimatedCost: real("estimated_cost").notNull().default(0),
   requestId: varchar("request_id", { length: 255 }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (t) => [index("ai_usage_user_created_idx").on(t.userId, t.createdAt)]);
 
 // Fixed-window request counters (login attempts, code runs, uploads, ...).
 // One row per "limiter:identifier"; see lib/ratelimit.ts.
@@ -154,7 +154,7 @@ export const rateLimits = pgTable("rate_limits", {
   key: varchar("key", { length: 255 }).primaryKey(),
   windowStart: timestamp("window_start", { withTimezone: true }).notNull().defaultNow(),
   count: integer("count").notNull().default(0),
-});
+}, (t) => [index("rate_limits_window_idx").on(t.windowStart)]);
 
 // ─────────────────────────────────────────────────────────────────────────
 // ATS Resume Analyzer — the paid AI feature
@@ -288,7 +288,7 @@ export const dsaTestCases = pgTable("dsa_test_cases", {
   // Hidden cases: the input is sent to the browser runner but the expected
   // output never leaves the server.
   isHidden: boolean("is_hidden").notNull().default(false),
-});
+}, (t) => [index("dsa_test_cases_problem_idx").on(t.problemId)]);
 
 export const dsaSubmissions = pgTable("dsa_submissions", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -305,7 +305,7 @@ export const dsaSubmissions = pgTable("dsa_submissions", {
   testCasesPassed: integer("test_cases_passed").notNull().default(0),
   totalTestCases: integer("total_test_cases").notNull().default(0),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
-});
+}, (t) => [index("dsa_submissions_user_problem_idx").on(t.userId, t.problemId, t.createdAt.desc())]);
 
 export const dsaProgress = pgTable(
   "dsa_progress",

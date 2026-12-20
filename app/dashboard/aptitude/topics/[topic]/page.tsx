@@ -71,19 +71,19 @@ export default async function TopicPage({ params }: PageProps<"/dashboard/aptitu
           </section>
         </div>
 
-        <section className="rounded-2xl bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] p-5 text-white">
+        <section className="rounded-2xl bg-[#1f2a47] p-5 text-white">
           <h2 className="font-heading text-base font-semibold">Practice set</h2>
-          <p className="mt-2 text-sm text-violet-100/90">
+          <p className="mt-2 text-sm text-slate-300">
             {size} questions in {size} minutes.
           </p>
-          <p className="mt-1 text-sm text-violet-100/90">
+          <p className="mt-1 text-sm text-slate-300">
             {mine ? `So far: ${mine.correct} of ${mine.total} correct.` : "You haven't tried this topic yet."}
           </p>
           <div className="mt-4">
             <StartTestButton
               kind={`t-${topic.id}`}
               label="Start practice"
-              className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-violet-950 disabled:opacity-50"
+              className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-[#111827] disabled:opacity-50"
             />
           </div>
         </section>

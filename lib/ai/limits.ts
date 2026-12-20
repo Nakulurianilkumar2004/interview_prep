@@ -3,9 +3,9 @@ import { db } from "@/lib/db";
 import { aiUsage } from "@/lib/db/schema";
 
 // Flat anti-runaway ceiling, independent of monetization. Paid limiting
-// lives entirely in lib/billing/credits.ts (scan credits + welcome scan);
+// lives entirely in lib/billing/credits.ts (pass credits + monthly free scans);
 // this only stops a stuck client or abuse loop from hammering the provider.
-const ABUSE_DAILY_CAP = 100;
+const ABUSE_DAILY_CAP = 40;
 
 export class AiLimitExceededError extends Error {
   constructor(public readonly limit: number) {

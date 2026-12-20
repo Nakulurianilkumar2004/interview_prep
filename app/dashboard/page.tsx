@@ -3,20 +3,16 @@ import {
   ArrowRight,
   Building2,
   Calculator,
-  Calendar,
   Check,
-  ChevronRight,
   Code2,
   FileText,
-  Flame,
   Mic,
-  RotateCcw,
   ScanSearch,
   Sparkles,
   Target,
   type LucideIcon,
 } from "lucide-react";
-import { LaptopArt, RobotArt, Sparkline } from "@/components/dashboard/art";
+import { Sparkline } from "@/components/dashboard/art";
 import { RangeSelect } from "@/components/dashboard/range-select";
 import { auth } from "@/lib/auth";
 import { TONES, type Tone } from "@/lib/dashboard/tones";
@@ -35,7 +31,10 @@ import {
 export const metadata = { title: "Overview" };
 
 const IST = "Asia/Kolkata";
-const CARD = "rounded-2xl border bg-card p-5 shadow-sm";
+const CARD = "rounded-2xl border bg-card p-5 shadow-sm sm:p-6";
+const NAVY = "rounded-2xl bg-[#1f2a47] text-white";
+const WHITE_BUTTON =
+  "inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-bold text-[#111827] outline-none hover:bg-slate-100 focus-visible:ring-3 focus-visible:ring-[#a99cf5]";
 const FOCUS = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const TOOLKIT: { title: string; detail: string; href: string; icon: LucideIcon }[] = [
@@ -46,26 +45,25 @@ const TOOLKIT: { title: string; detail: string; href: string; icon: LucideIcon }
 ];
 
 const PATHS: { icon: LucideIcon; tone: Tone; bar: string }[] = [
-  { icon: Code2, tone: "violet", bar: "bg-[#6d4ee8]" },
+  { icon: Code2, tone: "violet", bar: "bg-primary" },
   { icon: Calculator, tone: "green", bar: "bg-[#22c55e]" },
   { icon: Target, tone: "blue", bar: "bg-[#3b82f6]" },
 ];
 
-function CardTitle({ id, icon: Icon, children, aside }: { id: string; icon: LucideIcon; children: string; aside?: React.ReactNode }) {
+function CardTitle({ id, children, aside }: { id: string; children: string; aside?: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <Icon className="size-5 shrink-0 text-primary" aria-hidden />
-      <h2 id={id} className="font-heading text-lg font-bold">
+    <div className="flex items-center justify-between gap-2">
+      <h2 id={id} className="text-lg font-semibold">
         {children}
       </h2>
-      {aside && <span className="ml-auto text-xs font-medium text-muted-foreground">{aside}</span>}
+      {aside && <span className="text-xs font-medium text-muted-foreground">{aside}</span>}
     </div>
   );
 }
 
-function Bar({ value, className = "bg-linear-to-r from-[#6f50e9] to-[#a589fa]" }: { value: number; className?: string }) {
+function Bar({ value, className = "bg-primary" }: { value: number; className?: string }) {
   return (
-    <div className="h-[7px] overflow-hidden rounded-full bg-[#ebe7f8] dark:bg-white/10" aria-hidden>
+    <div className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
       <div className={`h-full rounded-full ${className}`} style={{ width: `${value}%` }} />
     </div>
   );
@@ -93,7 +91,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const now = new Date();
   const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: IST }).format(now));
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  const date = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: IST }).format(now);
   const firstName = session?.user?.name?.split(/\s+/)[0];
 
   // Topic progress, most-practised first, then sheet order.
@@ -125,15 +122,13 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
   const sum = (days: number[]) => days.reduce((a, b) => a + b, 0);
   const recent = (days: number[], empty: string) => (sum(days) > 0 ? `↑ ${sum(days)} in last ${range} days` : empty);
 
-  const stats: { label: string; value: string | number; note: string; days: number[]; href: string; icon: LucideIcon; tone: Tone }[] = [
+  const stats: { label: string; value: string | number; note: string; days: number[]; href: string }[] = [
     {
       label: "Problems solved",
       value: dsa.solvedCount,
       note: recent(activity.solved, `of ${problems.length} on the sheet`),
       days: activity.solved,
       href: "/dashboard/dsa",
-      icon: Code2,
-      tone: "violet",
     },
     {
       label: "Resume score",
@@ -145,8 +140,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             : "From your latest scan",
       days: activity.scans,
       href: "/dashboard/ats",
-      icon: FileText,
-      tone: "green",
     },
     {
       label: "Mock interviews",
@@ -154,8 +147,6 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       note: recent(activity.interviews, `None in last ${range} days`),
       days: activity.interviews,
       href: "/dashboard/interview",
-      icon: Mic,
-      tone: "orange",
     },
     {
       label: "Learning streak",
@@ -163,208 +154,186 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
       note: `Longest: ${dsa.longestStreak}`,
       days: activity.solved.map((n) => Math.min(n, 1)),
       href: "/dashboard/dsa",
-      icon: Flame,
-      tone: "blue",
     },
   ];
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Your learning workspace</p>
-          <h1 className="mt-1 font-heading text-2xl sm:text-3xl font-extrabold tracking-tight break-words">
+          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">Your learning workspace</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight break-words sm:text-3xl">
             {greeting}
-            {firstName ? `, ${firstName}` : ""}. <span aria-hidden>👋</span>
+            {firstName ? `, ${firstName}` : ""}.
           </h1>
-          <p className="mt-1 hidden text-sm text-muted-foreground sm:block">Stay consistent. Build your expertise. Move closer to your career goals.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Stay consistent. Build your expertise. Move closer to your career goals.</p>
         </div>
-        <div className="flex flex-wrap items-center gap-4">
-          <p className="flex items-center gap-2 text-sm font-medium">
-            <Calendar className="size-4.5" aria-hidden /> {date}
-          </p>
-          <a href="#today" className={`hidden h-10 items-center rounded-xl border bg-card px-4 sm:inline-flex text-sm font-bold hover:bg-muted ${FOCUS}`}>
-            My learning plan ↗
-          </a>
-        </div>
+        <a href="#today" className={`hidden h-10 items-center rounded-lg border bg-card px-5 text-sm font-medium hover:bg-muted sm:inline-flex ${FOCUS}`}>
+          My learning plan ↗
+        </a>
       </div>
 
-      <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] xl:items-start">
-        <div className="contents min-w-0 xl:block xl:space-y-5">
-          <section className="order-1 flex flex-wrap items-center gap-6 rounded-2xl bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] p-5 text-white sm:p-7">
-            <div className="min-w-0 flex-1 basis-72">
-              <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-wide uppercase">Continue learning</p>
-              <h2 className="mt-3 font-heading text-2xl font-extrabold sm:text-3xl">{next?.title ?? "DSA practice"}</h2>
-              <p className="mt-1 text-sm text-violet-200">
-                {next ? `${next.pattern} · ${nextTopicSolved} of ${nextTopicTotal} solved` : "Open the sheet to choose your next problem."}
-              </p>
-              {next && (
-                <div className="mt-4 flex max-w-md items-center gap-3">
-                  <div className="h-[9px] flex-1 overflow-hidden rounded-full bg-white/20" aria-hidden>
-                    <div className="h-full rounded-full bg-linear-to-r from-[#c5b3fd] to-[#e77af9]" style={{ width: `${percent(nextTopicSolved, nextTopicTotal)}%` }} />
-                  </div>
-                  <span className="shrink-0 text-xs font-semibold tabular-nums">{percent(nextTopicSolved, nextTopicTotal)}% complete</span>
+      <div className="grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <section className={`${NAVY} flex flex-wrap items-center gap-6 p-5 sm:p-8`}>
+          <div className="min-w-0 flex-1 basis-72">
+            <p className="text-xs font-semibold tracking-widest text-slate-300 uppercase">Continue learning</p>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">{next?.title ?? "DSA practice"}</h2>
+            <p className="mt-1 text-sm text-slate-300">
+              {next ? `${next.pattern} · ${nextTopicSolved} of ${nextTopicTotal} solved` : "Open the sheet to choose your next problem."}
+            </p>
+            {next && (
+              <div className="mt-5 flex max-w-xl items-center gap-4">
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/15" aria-hidden>
+                  <div className="h-full rounded-full bg-[#a99cf5]" style={{ width: `${percent(nextTopicSolved, nextTopicTotal)}%` }} />
                 </div>
-              )}
-              <Link
-                href={tasks[0].href}
-                className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#261a72] outline-none hover:bg-violet-50 focus-visible:ring-3 focus-visible:ring-violet-300"
-              >
-                {dsa.solvedCount > 0 ? "Resume learning" : "Start learning"} <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </div>
-            <LaptopArt className="hidden w-44 shrink-0 2xl:block" />
-            <p className="-mt-2 text-sm font-semibold text-violet-200 sm:hidden">{sheet}% of the DSA sheet solved</p>
-            <div className="relative hidden size-40 shrink-0 place-items-center sm:grid">
-              <svg viewBox="0 0 160 160" className="absolute inset-0 -rotate-90" aria-hidden>
-                <circle cx="80" cy="80" r="72" fill="none" strokeWidth="11" className="fill-[#2a1c70] stroke-white/20" />
-                <circle cx="80" cy="80" r="72" fill="none" strokeWidth="11" pathLength="100" strokeLinecap={sheet > 0 ? "round" : "butt"} strokeDasharray={`${sheet} 100`} className="stroke-[#d97df9]" />
-              </svg>
-              <p className="relative text-center">
-                <span className="block text-3xl font-extrabold tabular-nums">{sheet}%</span>
-                <span className="block text-sm text-violet-200">DSA sheet</span>
-              </p>
-            </div>
-          </section>
+                <span className="shrink-0 text-xs tabular-nums text-slate-300">{percent(nextTopicSolved, nextTopicTotal)}% complete</span>
+              </div>
+            )}
+            <Link href={tasks[0].href} className={`mt-6 ${WHITE_BUTTON}`}>
+              {dsa.solvedCount > 0 ? "Resume learning" : "Start learning"} <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+          <p className="-mt-2 text-sm text-slate-300 sm:hidden">{sheet}% of the DSA sheet solved</p>
+          <div className="relative hidden size-40 shrink-0 place-items-center sm:grid">
+            <svg viewBox="0 0 160 160" className="absolute inset-0 -rotate-90" aria-hidden>
+              <circle cx="80" cy="80" r="72" fill="none" strokeWidth="11" className="stroke-white/15" />
+              <circle cx="80" cy="80" r="72" fill="none" strokeWidth="11" pathLength="100" strokeLinecap={sheet > 0 ? "round" : "butt"} strokeDasharray={`${sheet} 100`} className="stroke-[#a99cf5]" />
+            </svg>
+            <p className="relative text-center">
+              <span className="block text-3xl font-bold tabular-nums">{sheet}%</span>
+              <span className="block text-xs text-slate-300">DSA sheet</span>
+            </p>
+          </div>
+        </section>
 
-          <section aria-labelledby="performance" className="order-3 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="performance" className="font-heading text-xl font-bold">
-                Performance overview
-              </h2>
-              <RangeSelect days={range} />
-            </div>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              {stats.map((s) => (
-                <Link key={s.label} href={s.href} className={`rounded-2xl border bg-card p-3.5 shadow-sm hover:border-primary/40 ${FOCUS}`}>
-                  <span className="flex flex-col items-start gap-2 2xl:flex-row 2xl:gap-3">
-                    <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${TONES[s.tone].tile}`}>
-                      <s.icon className={`size-5 ${TONES[s.tone].icon}`} aria-hidden />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[13px] text-muted-foreground">{s.label}</span>
-                      <span className="block text-2xl font-extrabold tabular-nums">{s.value}</span>
-                    </span>
+        <section className={`${CARD} scroll-mt-24`} aria-labelledby="today">
+          <CardTitle id="today">Today&apos;s learning plan</CardTitle>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {done} of {tasks.length} tasks completed
+          </p>
+          <div className="mt-3">
+            <Bar value={percent(done, tasks.length)} />
+          </div>
+          <ul className="mt-3">
+            {tasks.map((task) => (
+              <li key={task.label}>
+                <Link href={task.href} className={`flex items-center gap-3 rounded-lg py-2.5 text-sm hover:bg-muted ${FOCUS}`}>
+                  <span
+                    className={`grid size-5.5 shrink-0 place-items-center rounded-full border ${
+                      task.done ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40"
+                    }`}
+                  >
+                    {task.done && <Check className="size-3.5" aria-hidden />}
                   </span>
-                  <span className="mt-2 flex flex-wrap items-end justify-between gap-x-2 gap-y-1">
-                    <span className={`text-xs font-semibold ${s.note.startsWith("↑") ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}>{s.note}</span>
-                    <Sparkline days={s.days} className={`h-8 w-16 shrink-0 ${TONES[s.tone].icon}`} />
+                  <span>
+                    {task.label}
+                    {task.done && <span className="sr-only"> (done)</span>}
                   </span>
                 </Link>
-              ))}
-            </div>
-          </section>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
-          <div className="order-4 grid gap-5 lg:grid-cols-2">
-            <section className={CARD} aria-labelledby="paths">
-              <CardTitle
-                id="paths"
-                icon={Code2}
-                aside={
-                  <Link href="/dashboard/dsa" className="font-bold text-primary hover:underline">
-                    View all →
-                  </Link>
-                }
-              >
-                My learning paths
-              </CardTitle>
-              <ul className="mt-3 divide-y border-t">
-                {topics.map((t, i) => {
-                  const style = PATHS[i % PATHS.length];
-                  return (
-                    <li key={t.name}>
-                      <Link href="/dashboard/dsa" className={`flex items-center gap-3 rounded-lg py-3 hover:bg-muted ${FOCUS}`}>
-                        <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${TONES[style.tone].tile}`}>
-                          <style.icon className={`size-6 ${TONES[style.tone].icon}`} aria-hidden />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-bold">{t.name}</span>
-                          <span className="mb-1.5 block text-xs text-muted-foreground">
-                            {t.solved} of {t.total} problems
-                          </span>
-                          <span className="flex items-center gap-3">
-                            <span className="flex-1">
-                              <Bar value={t.value} className={style.bar} />
-                            </span>
-                            <span className="text-xs font-semibold tabular-nums">{t.value}%</span>
-                          </span>
-                        </span>
-                        <span className="grid size-8 shrink-0 place-items-center rounded-full border">
-                          <ChevronRight className="size-4" aria-hidden />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-
-            <section className={CARD} aria-labelledby="toolkit">
-              <CardTitle id="toolkit" icon={Building2}>
-                Career toolkit
-              </CardTitle>
-              <ul className="mt-3 grid grid-cols-2 gap-2 sm:block sm:divide-y sm:border-t">
-                {TOOLKIT.map((tool) => (
-                  <li key={tool.href}>
-                    <Link href={tool.href} className={`flex h-full flex-col items-start gap-2 rounded-xl border p-3 hover:bg-muted sm:flex-row sm:items-center sm:gap-3 sm:rounded-lg sm:border-0 sm:px-0 sm:py-2.5 ${FOCUS}`}>
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground">
-                        <tool.icon className="size-5" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-bold">{tool.title}</span>
-                        <span className="block text-xs text-muted-foreground">{tool.detail}</span>
-                      </span>
-                      <ChevronRight className="hidden size-5 shrink-0 text-primary sm:block" aria-hidden />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+      <section aria-labelledby="performance" className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="performance" className="text-xl font-semibold">
+            Performance overview
+          </h2>
+          <RangeSelect days={range} />
         </div>
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-5">
+          {stats.map((s) => (
+            <Link key={s.label} href={s.href} className={`flex items-center justify-between gap-3 rounded-2xl border bg-card p-4 shadow-sm hover:border-primary/40 sm:p-5 ${FOCUS}`}>
+              <span className="min-w-0">
+                <span className="block text-[13px] text-muted-foreground">{s.label}</span>
+                <span className="mt-1 block text-2xl font-bold tabular-nums sm:text-3xl">{s.value}</span>
+                <span className={`mt-1 block text-xs ${s.note.startsWith("↑") ? "text-emerald-700 dark:text-emerald-300" : "text-muted-foreground"}`}>{s.note}</span>
+              </span>
+              <Sparkline days={s.days} className="hidden h-16 w-24 shrink-0 text-primary/80 sm:block" />
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <div className="contents min-w-0 xl:block xl:space-y-5">
-          <section className={`${CARD} order-2 scroll-mt-24`} aria-labelledby="today">
-            <CardTitle id="today" icon={Target} aside={`${done} of ${tasks.length} done`}>
-              Today&apos;s plan
-            </CardTitle>
-            <div className="mt-3">
-              <Bar value={percent(done, tasks.length)} />
-            </div>
-            <ul className="mt-2">
-              {tasks.map((task) => (
-                <li key={task.label}>
-                  <Link href={task.href} className={`flex items-center gap-3 rounded-lg py-2 text-sm font-medium hover:bg-muted ${FOCUS}`}>
-                    <span
-                      className={`grid size-5.5 shrink-0 place-items-center rounded-[4px] border ${
-                        task.done ? "border-[#22c55e] bg-[#22c55e] text-[#1c1541]" : "border-muted-foreground/40"
-                      }`}
-                    >
-                      {task.done && <Check className="size-3.5" aria-hidden />}
+      <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.05fr)]">
+        <section className={CARD} aria-labelledby="paths">
+          <CardTitle
+            id="paths"
+            aside={
+              <Link href="/dashboard/dsa" className="font-medium text-primary hover:underline">
+                View all →
+              </Link>
+            }
+          >
+            My learning paths
+          </CardTitle>
+          <ul className="mt-3 space-y-2">
+            {topics.map((t, i) => {
+              const style = PATHS[i % PATHS.length];
+              return (
+                <li key={t.name}>
+                  <Link href="/dashboard/dsa" className={`flex items-center gap-4 rounded-lg py-2 hover:bg-muted ${FOCUS}`}>
+                    <span className={`grid size-12 shrink-0 place-items-center rounded-xl ${TONES[style.tone].tile}`}>
+                      <style.icon className={`size-5 ${TONES[style.tone].icon}`} aria-hidden />
                     </span>
-                    <span className={task.done ? "text-muted-foreground line-through" : undefined}>
-                      {task.label}
-                      {task.done && <span className="sr-only"> (done)</span>}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold">{t.name}</span>
+                      <span className="mb-1.5 block text-xs text-muted-foreground">
+                        {t.solved} of {t.total} problems
+                      </span>
+                      <span className="flex items-center gap-3">
+                        <span className="flex-1">
+                          <Bar value={t.value} className={style.bar} />
+                        </span>
+                        <span className="text-xs tabular-nums">{t.value}%</span>
+                      </span>
                     </span>
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </section>
+              );
+            })}
+          </ul>
+        </section>
 
-          <section className={`${CARD} order-5`} aria-labelledby="revision">
-            <CardTitle id="revision" icon={RotateCcw} aside={due.length > 0 ? `${due.length} due` : undefined}>
+        <section className={CARD} aria-labelledby="toolkit">
+          <CardTitle id="toolkit">Career toolkit</CardTitle>
+          <ul className="mt-3 space-y-1">
+            {TOOLKIT.map((tool) => (
+              <li key={tool.href}>
+                <Link href={tool.href} className={`flex items-center gap-4 rounded-lg py-2.5 hover:bg-muted ${FOCUS}`}>
+                  <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent text-primary">
+                    <tool.icon className="size-5" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold">{tool.title}</span>
+                    <span className="block text-xs text-muted-foreground">{tool.detail}</span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="flex flex-col gap-5 lg:col-span-2 xl:col-span-1">
+          <section className={CARD} aria-labelledby="revision">
+            <CardTitle id="revision" aside={due.length > 0 ? `${due.length} due` : undefined}>
               Due for revision
             </CardTitle>
             {due.length === 0 ? (
               <p className="mt-3 text-sm text-muted-foreground">Nothing due. Solved problems return here on a schedule.</p>
             ) : (
-              <ul className="mt-2 divide-y">
+              <ul className="mt-2">
                 {due.slice(0, 3).map((p) => (
                   <li key={p.id}>
-                    <Link href={`/dashboard/dsa/${p.slug}`} className={`block rounded-lg py-2.5 hover:bg-muted ${FOCUS}`}>
-                      <span className="block text-sm font-bold">{p.title}</span>
-                      <span className="block text-xs text-muted-foreground">{p.pattern}</span>
+                    <Link href={`/dashboard/dsa/${p.slug}`} className={`flex gap-3 rounded-lg py-2 hover:bg-muted ${FOCUS}`}>
+                      <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-hidden />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold">{p.title}</span>
+                        <span className="block text-xs text-muted-foreground">{p.pattern}</span>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -372,17 +341,12 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             )}
           </section>
 
-          <section className="relative order-6 overflow-hidden rounded-2xl bg-linear-to-br from-[#23175f] to-[#593dcc] p-6 text-white">
-            <RobotArt className="pointer-events-none absolute right-2 bottom-2 w-24" />
-            <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-violet-300 uppercase">
+          <section className={`${NAVY} flex-1 p-6`}>
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-widest text-slate-300 uppercase">
               <Sparkles className="size-4" aria-hidden /> AI mock interview
             </p>
-            <h2 className="mt-3 font-heading text-xl font-extrabold">Your next career milestone.</h2>
-            <p className="mt-2 pr-24 text-sm leading-relaxed text-violet-100">Answer questions about your projects and get feedback on each one.</p>
-            <Link
-              href="/dashboard/interview"
-              className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-bold text-[#261a72] outline-none hover:bg-violet-50 focus-visible:ring-3 focus-visible:ring-violet-300"
-            >
+            <h2 className="mt-3 text-xl font-bold">Your next career milestone.</h2>
+            <Link href="/dashboard/interview" className={`mt-4 ${WHITE_BUTTON}`}>
               Start an interview <ArrowRight className="size-4" aria-hidden />
             </Link>
           </section>

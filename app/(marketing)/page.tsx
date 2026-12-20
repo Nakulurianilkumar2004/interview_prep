@@ -108,8 +108,8 @@ const FAQS = [
 ];
 
 const button =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold outline-none transition-all focus-visible:ring-3 focus-visible:ring-violet-300";
-const banner = "bg-linear-to-br from-[#2b1d72] via-[#4a2fb8] to-[#3b2699] text-white";
+  "inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm font-bold outline-none transition-all focus-visible:ring-3 focus-visible:ring-[#a99cf5]";
+const banner = "bg-[#1f2a47] text-white";
 
 function Heading({ eyebrow, title, children }: { eyebrow: string; title: string; children?: string }) {
   return (
@@ -124,31 +124,31 @@ function Heading({ eyebrow, title, children }: { eyebrow: string; title: string;
 /** A drawn example of the dashboard — illustration only, not real data. */
 function Preview() {
   return (
-    <div aria-hidden className="relative mx-auto w-full max-w-md text-[#1c1541]">
-      <div className="space-y-3 rounded-3xl bg-[#f6f5fb] p-4 shadow-2xl shadow-black/40 sm:p-5">
-        <div className="flex items-center justify-between text-xs font-semibold text-[#5a5676]">
-          <span className="rounded-full bg-[#efeaff] px-2.5 py-1">Example dashboard</span>
+    <div aria-hidden className="relative mx-auto w-full max-w-md text-[#111827]">
+      <div className="space-y-3 rounded-3xl bg-[#f4f5f9] p-4 shadow-2xl shadow-black/40 sm:p-5">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#5b6272]">
+          <span className="rounded-full bg-[#efedfc] px-2.5 py-1">Example dashboard</span>
           <span className="flex items-center gap-1">
             <Flame className="size-4 text-orange-500" /> 12 days
           </span>
         </div>
         <div className={`flex items-center justify-between gap-3 rounded-2xl p-4 ${banner}`}>
           <div>
-            <p className="text-[11px] font-bold tracking-wide text-violet-200 uppercase">Continue learning</p>
+            <p className="text-[11px] font-bold tracking-wide text-slate-300 uppercase">Continue learning</p>
             <p className="mt-1 font-heading text-lg font-bold">Two Sum</p>
-            <p className="text-xs text-violet-200">Arrays &amp; Hashing</p>
+            <p className="text-xs text-slate-300">Arrays &amp; Hashing</p>
           </div>
           <LaptopArt className="w-24 shrink-0" />
         </div>
         <div className="grid grid-cols-2 gap-3">
           {[
-            { label: "Problems solved", value: "48", bar: "w-2/5 bg-[#6d4ee8]" },
+            { label: "Problems solved", value: "48", bar: "w-2/5 bg-[#5b4bd6]" },
             { label: "Resume score", value: "82%", bar: "w-4/5 bg-[#22c55e]" },
           ].map((s) => (
             <div key={s.label} className="rounded-2xl bg-white p-3">
-              <p className="text-xs text-[#5a5676]">{s.label}</p>
+              <p className="text-xs text-[#5b6272]">{s.label}</p>
               <p className="text-2xl font-extrabold">{s.value}</p>
-              <div className="mt-1.5 h-1.5 rounded-full bg-[#ebe7f8]">
+              <div className="mt-1.5 h-1.5 rounded-full bg-[#eef0f5]">
                 <div className={`h-full rounded-full ${s.bar}`} />
               </div>
             </div>
@@ -158,16 +158,16 @@ function Preview() {
           <p className="font-bold">Today&apos;s plan</p>
           {["Solve one DSA problem", "Try a mock interview"].map((task, i) => (
             <p key={task} className="mt-2 flex items-center gap-2">
-              <span className={`grid size-4 place-items-center rounded-[4px] border ${i === 0 ? "border-[#22c55e] bg-[#22c55e]" : "border-[#c9c4de]"}`}>
+              <span className={`grid size-4 place-items-center rounded-[4px] border ${i === 0 ? "border-[#22c55e] bg-[#22c55e]" : "border-[#c5cad6]"}`}>
                 {i === 0 && <Check className="size-3" />}
               </span>
-              <span className={i === 0 ? "text-[#5a5676] line-through" : undefined}>{task}</span>
+              <span className={i === 0 ? "text-[#5b6272] line-through" : undefined}>{task}</span>
             </p>
           ))}
         </div>
       </div>
       <div className="absolute -bottom-8 -left-4 hidden items-center gap-2 rounded-2xl bg-white p-3 text-sm font-bold shadow-xl motion-safe:animate-float sm:flex">
-        <Sparkles className="size-4 text-[#6d4ee8]" /> Feedback on every answer
+        <Sparkles className="size-4 text-[#5b4bd6]" /> Feedback on every answer
       </div>
     </div>
   );
@@ -177,7 +177,7 @@ export default function MarketingHomePage() {
   return (
     <main className="space-y-16 px-4 py-4 sm:space-y-24 sm:px-6 sm:py-8">
       <section className={`relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-5 py-10 sm:px-10 sm:py-16 ${banner}`}>
-        <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-fuchsia-500/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -top-24 -right-20 size-96 rounded-full bg-[#a99cf5]/15 blur-3xl" />
         <div className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div className="text-center lg:text-left">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold">
@@ -185,20 +185,20 @@ export default function MarketingHomePage() {
             </p>
             <h1 className="mt-5 font-heading text-4xl leading-[1.1] font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Get past the ATS.{" "}
-              <span className="bg-linear-to-r from-[#c5b3fd] to-[#f5a3ff] bg-clip-text text-transparent">Get the interview.</span>
+              <span className="bg-linear-to-r from-[#a99cf5] to-[#c9c1fa] bg-clip-text text-transparent">Get the interview.</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-violet-100 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
               Resume, DSA, aptitude and interview practice in one place, built around campus placements.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
-              <Link href="/register" className={`${button} bg-white text-[#261a72] shadow-lg shadow-black/20 hover:-translate-y-0.5`}>
+              <Link href="/register" className={`${button} bg-white text-[#111827] shadow-lg shadow-black/20 hover:-translate-y-0.5`}>
                 Start free <ArrowRight className="size-4" aria-hidden />
               </Link>
               <a href="#features" className={`${button} border border-white/30 hover:bg-white/10`}>
                 Explore features
               </a>
             </div>
-            <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-violet-100 lg:justify-start">
+            <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-300 lg:justify-start">
               {["First AI scan free", "No card to sign up", "No auto-renewal"].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <Check className="size-4 text-emerald-300" aria-hidden /> {item}
@@ -330,8 +330,8 @@ export default function MarketingHomePage() {
       <section className={`relative mx-auto max-w-6xl overflow-hidden rounded-3xl p-8 text-center sm:p-12 ${banner}`}>
         <RobotArt className="pointer-events-none absolute right-6 bottom-0 hidden w-28 md:block" />
         <h2 className="font-heading text-2xl font-bold tracking-tight sm:text-4xl">Your placement prep starts today</h2>
-        <p className="mt-3 text-violet-100">Create a free account and run your first resume scan.</p>
-        <Link href="/register" className={`${button} mt-6 w-full bg-white text-[#261a72] hover:-translate-y-0.5 sm:w-auto`}>
+        <p className="mt-3 text-slate-300">Create a free account and run your first resume scan.</p>
+        <Link href="/register" className={`${button} mt-6 w-full bg-white text-[#111827] hover:-translate-y-0.5 sm:w-auto`}>
           Create your account <ArrowRight className="size-4" aria-hidden />
         </Link>
       </section>

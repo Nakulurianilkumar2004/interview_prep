@@ -16,7 +16,7 @@ function isActive(pathname: string, href: string): boolean {
 const pick = (hrefs: string[]) => hrefs.flatMap((href) => NAV_ITEMS.filter((i) => i.href === href));
 
 const GROUPS = [
-  { title: null, items: pick(["/dashboard", "/dashboard/dsa", "/dashboard/aptitude"]) },
+  { title: "Workspace", items: pick(["/dashboard", "/dashboard/dsa", "/dashboard/aptitude"]) },
   {
     title: "Career development",
     items: pick(["/dashboard/builder", "/dashboard/ats", "/dashboard/interview", "/dashboard/companies"]),
@@ -29,10 +29,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Main" className="space-y-5">
       {GROUPS.map((group) => (
-        <div key={group.title ?? "main"} className="space-y-1">
-          {group.title && (
-            <p className="px-3 pb-1 text-[11px] font-bold tracking-wider text-sidebar-foreground/70 uppercase">{group.title}</p>
-          )}
+        <div key={group.title} className="space-y-1">
+          <p className="px-3 pb-1 text-[11px] font-bold tracking-wider text-sidebar-foreground/70 uppercase">{group.title}</p>
           {group.items.map((item) => {
             const active = isActive(pathname, item.href);
             return (
